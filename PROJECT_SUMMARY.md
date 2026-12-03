@@ -26,15 +26,13 @@
 
 ### `life/` — Conway's Game of Life
 
-- `game_of_life.py` nodrošina Tkinter grafisko lietotni ar šūnu zīmēšanu, dzēšanu, nejaušu aizpildīšanu, simulācijas soļošanu un vadības iespējām.
-- Tajā pašā programmā ir arī vairāku spēlētāju režīms: servera un klienta komunikācija pa tīklu, spēļu istabas, spēlētāju komandas/teritorijas, gājienu iesniegšana un raundu norise.
-- `IDEJAS.md` ir piezīmju lapa ar lietotāja ieteikumu uzlabot ievades teksta krāsu kontrastu.
+- `RULES.md` un `README.md` apraksta uzdevumu. Programmu failu mapē pašlaik nav.
 
 ### `maze/` — labirintu algoritmi, vizualizatori un spēles
 
 Koplietojamie labirintu teksta faili atrodas mapes saknē: `maze_15x25.txt`, `maze_25x41.txt` un `maze_201x301.txt`. Failos `#` apzīmē sienu, bet `A` un `B` — sākumu un mērķi.
 
-- `README.md` apraksta labirintu vizualizatora vadību un testēšanu, taču tajā minētais `uzdevumi/maze/maze_visualizer.py` ceļš neatbilst šī repozitorija pašreizējai mapju struktūrai.
+- `RULES.md` apraksta uzdevumu un kartes formātu, `README.md` — iesniegtās programmas.
 - `Enrijs/pacman_maze.py` izmanto BFS, lai atrastu īsāko ceļu, un animē Pacman pārvietošanos; atbalsta arī teksta izvadi.
 - `Gundars/solve_maze.py` piedāvā Tkinter vizualizatoru maršruta meklēšanai un vairāku ceļu apskatei; mapē ir arī liela labirinta fails.
 - `Kristers/maze_game.py` ir Pygame-ce spēle **Glowbug** ar labirinta līmeņiem, savācamiem priekšmetiem, pretiniekiem un ģenerētu līmeni. Mapē ir arī savi labirintu faili.
@@ -55,22 +53,3 @@ Koplietojamie labirintu teksta faili atrodas mapes saknē: `maze_15x25.txt`, `ma
 - `nikita_kotovs/bot.py` ir vēl viena 15 × 15 Swap2 bota implementācija; `assets/` satur GUI attēlu resursus.
 - `Pauls/bot.py` ir Gomoku bots ar gājienu kandidātu un līniju novērtēšanu. `game_engine.py` satur spēles un Swap2 stāvokļa loģiku, bet `gui.py` — grafisko saskarni.
 - `Test1/bot.py` un `Test4/bot.py` satur līdzīgas meklēšanas dzinēja versijas; `Test2/bot.py` un `Test3/bot.py` ir citas, atšķirīgas stratēģiju implementācijas.
-
-## Palaišana un pārbaudes
-
-No repozitorija saknes var palaist galvenās programmas, piemēram:
-
-```powershell
-python life\game_of_life.py
-python blackjack\tournament.py
-python tic-tac-toe\tournament.py
-python maze\Enrijs\pacman_maze.py
-```
-
-`maze\Kristers\maze_game.py` palaišanai nepieciešams instalēts `pygame-ce`. Labirinta vizualizatora automātiskās pārbaudes var palaist ar:
-
-```powershell
-python -m unittest discover -s maze\Nezinams -p "test_*.py"
-```
-
-Repozitorijā nav kopīga palaišanas punkta vai atkarību manifesta; katrs projekts jāpalaiž atsevišķi.
