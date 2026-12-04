@@ -254,7 +254,7 @@ class App:
         self.status = tk.StringVar()
 
         self.build_ui()
-        own = [i for i, m in enumerate(self.maps) if m.name.startswith("paraugs/")]
+        own = [i for i, m in enumerate(self.maps) if m.name.startswith(os.path.basename(HERE) + "/")]
         if self.maps:
             self.select_map(own[0] if own else 0)
         else:
