@@ -8,7 +8,7 @@ sys.path.insert(0, str(TTT))
 import tournament as T  # noqa: E402
 
 BOTS = {
-    "peteris_old": TTT / "peteris_punins" / "bot.py",
+    "peteris_old": Path(__file__).resolve().parent / "bot_v1.py",
     "kristers": TTT / "kristers_kalnins" / "bot.py",
     "nikita": TTT / "nikita_kotovs" / "bot.py",
     "pauls": TTT / "Pauls" / "bot.py",
@@ -16,6 +16,9 @@ BOTS = {
     "test2": TTT / "Test2" / "bot.py",
     "test3": TTT / "Test3" / "bot.py",
     "test4": TTT / "Test4" / "bot.py",
+    "ervins": TTT / "ervins_zalva" / "bot.py",
+    "sabine": TTT / "Sabine" / "bot.py",
+    "gundars": TTT / "Gundars vaivads" / "Gundars.py",
 }
 SCRATCH = Path(__file__).resolve().parent
 

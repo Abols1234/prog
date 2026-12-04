@@ -1,6 +1,7 @@
 # Tic-tac-toe (Gomoku) bota v2 izstrāde — darba piezīmes
 
-Pēdējoreiz atjaunots: 2026-11-27. Darbs **apturēts pēc lietotāja lūguma**, nav pabeigts.
+Pēdējoreiz atjaunots: 2026-12-04. **v2 ir pārkopēts uz `../bot.py`** (vecais bots saglabāts kā `bot_v1.py`,
+arena atslēga `peteris_old` tagad norāda uz to).
 
 ## Uzdevums
 Uztaisīt stiprāku botu nekā `../bot.py` (vecais bots), kuru nevarētu uzveikt. Jāpieņem,
@@ -56,6 +57,21 @@ ka kursa biedri ir pētījuši veco botu un izmantojuši tā vājības. Kristers
 - Kristersa krāsas izvēle mainās atkarībā no CPU slodzes (laika atkarīgs dziļums).
 - Sliktākais gājiena laiks 10 paralēlu procesu slodzē bija līdz 0,88 s ar budžetu 0,75. Pirms turnīra jāsamazina uz ~0,70–0,72 un jāpārbauda.
 
+## Sesija 2026-12-04
+- `TIME_BUDGET` 0.75 → **0.70**; `_o_value` budžets 0.80 → `TIME_BUDGET`; `_think_safe` beigās `gc.freeze()`.
+- Suite pret Kristersu (24×2): v2@0.70 **30–18 (62%)**, v2d (stars 14/10) 29–2–17 (62%), tātad plašāks stars neko nedod.
+  Sliktākais laiks slodzē ~1.0 s, bet Kristersam tajā pašā slodzē 1.15 s un taimautu nebija. To izraisa CPU slodze
+  (8 fiziski kodoli, 10 procesi) + `run_with_timeout` overhead. Bez slodzes max 0.724 s. GC pilnā savākšana ~28 ms, dealloc ~15 ms.
+- Jauni pretinieki: `ervins` (ervins_zalva/bot.py — vienmēr PLACE_TWO), `sabine` (vienmēr TAKE_O). Pievienoti `arena.BOTS`.
+  Gundara fails ir `Gundars.py`, nevis `bot.py`, tāpēc turnīrs to NEielādē.
+- `_o_value` pret faktisko iznākumu (suite): pie o_value>0 X tomēr uzvar 55%, pie <0 — 75%. Tāpēc **`OPENING_BIAS = 3000`**.
+- `op_test.py` — v2 piedāvā konkrētu atklātni pret visiem 10: pašreizējā (#25 = `(0,0)X (1,1)O (-1,2)X`) **10/10**;
+  #3, #10, #16 9/10, #7, #14 8/10. Atklātne paliek tā pati. `resp_choices.json` — ko katrs pretinieks izvēlas uz 27 atklātnēm.
+- **Pilna arena (v2 pret 10 pretiniekiem, 40 partijas): 35W 1D 4L**, sliktākais laiks 0.719 s (9 procesi).
+  Zaudējumi: Kristers 2 (Kristersa atklātne `(6,6)X (7,7)O (8,8)X`, mēs X, 50. gājiens), test4 1, peteris_old 1 (mēs O).
+  Atsevišķs tests uz Kristersa atklātnes (3×2): mēs O → 2W 1L; mēs X → 1W 2D. Rezultāti trokšņaini, tāpēc slieksni nemainīju.
+- `../bot.py` = v2.py (pašpārbaude OK, `tournament.load_all_bots()` ielādē 10 botus).
+
 ## Nākamie soļi
 1. Palaist v2c un v2d suite pret Kristersu (variantu faili jāģenerē no jauna no v2.py, nomainot konstantes) un paturēt labāko.
 2. Swap2:
@@ -64,4 +80,6 @@ ka kursa biedri ir pētījuši veco botu un izmantojuši tā vājības. Kristers
    - vairākas atklātņu formas pret sagatavošanos.
 3. Nejauša izvēle starp gandrīz vienādiem saknes gājieniem (pret iepriekš sagatavotām partijām).
 4. Ātrdarbība: `_set` un `threats` ir karstākās vietas (profils).
-5. Samazināt `TIME_BUDGET`, pārkopēt v2 uz `../bot.py`, palaist pilnu arena pret visiem un pārbaudīt sliktāko laiku un `__main__` pašpārbaudi.
+5. ~~Samazināt `TIME_BUDGET`, pārkopēt v2 uz `../bot.py`, pilna arena~~ — izdarīts 2026-12-04.
+6. Kristersa atklātne: vairāk partiju (≥10 katrai krāsai), lai izlemtu, vai uz tās ņemt O.
+7. Ja v2.py vēl tiek mainīts, pēc tam to atkal jāpārkopē uz `../bot.py`.

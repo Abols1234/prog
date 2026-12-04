@@ -35,7 +35,7 @@ EMPTY, X, O = "_", "X", "O"
 OTHER = {X: O, O: X}
 KIDX = {X: 0, O: 1}
 
-TIME_BUDGET = 0.75       # sekundes vienam gajienam (limits 1.0 s)
+TIME_BUDGET = 0.70       # sekundes vienam gajienam (limits 1.0 s)
 ROOT_BEAM = 18
 VCF_DEPTH = 16            # cetrinieku virknes garums (uzbrucejs gajieni)
 VCT_DEPTH = 6
@@ -601,6 +601,9 @@ def _think_safe(board, player, budget=TIME_BUDGET):
     try:
         return _think(board, player, budget)
     finally:
+        # Keshu objektus parvieto "pastavigaja" paaudze, lai turpmakas GC
+        # savaksanas (ari turnira koda, gajiena laika) tos vairs neskene.
+        gc.freeze()
         if was_enabled:
             gc.enable()
 
@@ -620,7 +623,7 @@ def get_move(board, player):
     return (7, 7)
 
 
-def _o_value(board, budget=0.80):
+def _o_value(board, budget=TIME_BUDGET):
     try:
         return _think_safe(board, O, budget)[1]
     except Exception:
@@ -632,7 +635,10 @@ def _o_value(board, budget=0.80):
 OPENINGS = (
     ((0, 0, X), (1, 1, O), (-1, 2, X)),
 )
-OPENING_BIAS = 0
+# X uzvar lielako dalu partiju: suite datos X uzvareja 55% pat tad, kad
+# _o_value bija 0..2600, un 75%, kad tas bija negativs. O nemam tikai tad,
+# ja tas ir skaidri labaks.
+OPENING_BIAS = 3000
 
 
 def _transform(dr, dc, t):
