@@ -45,7 +45,7 @@ sys.path.insert(0, IMDB_DIR)
 from load_data import get_imdb_data  # noqa: E402
 
 REPORT_DIR = os.path.join(HERE, "atskaite")
-MODEL_PATH = os.path.join(IMDB_DIR, "data", "paraugs_model.joblib")  # mape data/ Git netiek likta
+MODEL_PATH = os.path.join(IMDB_DIR, "data", "Arturs_model.joblib")  # mape data/ Git netiek likta
 SEED = 42
 LABELS = ["negatīva", "pozitīva"]
 GREEN, RED = "#2e9e4f", "#d1453b"
