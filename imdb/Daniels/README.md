@@ -1,34 +1,37 @@
-# IMDB sentiment classifier
+# IMDB sentimenta klasifikators
 
-## Install and run
+## Galvenā atskaite
 
-Python 3.10+ is recommended. From this folder, install the packages and run the complete workflow:
+Atver `imdb_viss_viena_lapa.html` pārlūkā. Tā ir gaišā, augsta kontrasta noformējumā, un grafiki ir iegulti pašā HTML failā. Tajā ir rezultāti, eksperimenti, kļūdu analīze, īsi datu paraugi un teksta rentgens.
+
+## Python programma
+
+`imdb_project.py` apmāca klasifikatoru, salīdzina eksperimentus, saglabā grafikus mapē `report/` un ļauj pārbaudīt savu atsauksmi. Atkarības uzskaitītas `requirements.txt`.
+
+No šīs mapes palaid:
 
 ```powershell
 python -m pip install -r requirements.txt
 python imdb_project.py
+python build_one_page.py
 ```
 
-The first run downloads the Stanford IMDB dataset via the repository's `imdb/load_data.py` and caches it at `imdb/data/imdb.parquet` (the repository ignores that dataset file). It then prints five cleaned training examples, runs the baseline and model experiments, trains the final probability model, and creates the report files.
-
-To classify your own English review after training:
+Ja Windows komanda `python` neatver pareizo instalāciju, izmanto šo PowerShell formu:
 
 ```powershell
-python imdb_project.py --interactive-only
+$pythonExe = "$env:LOCALAPPDATA\Programs\Python\Python314\python.exe"
+& $pythonExe -m pip install --user -r requirements.txt
+& $pythonExe imdb_project.py
+& $pythonExe build_one_page.py
 ```
 
-Or append `--interactive` to the training command to start the prompt after the report is generated.
+Pēc apmācības interaktīvo ievadi var palaist ar `python imdb_project.py --interactive-only`. Pirmajā datu ielādes reizē `load_data.py` lejupielādē IMDB kopu uz ignorēto `imdb/data/imdb.parquet`; pati datu kopa nav iesnieguma sastāvdaļa.
 
-## Outputs
+## Iesnieguma faili
 
-- `report.md` — results and explanations of the experiments.
-- `training_samples.txt` — five random training examples before and after preprocessing.
-- `imdb_model.joblib` — final TF-IDF and Logistic Regression model for interactive predictions.
-- `report/1_feature_importance.png` — 15 positive and 15 negative feature weights.
-- `report/2_confusion_matrix.png` — test-set confusion matrix.
-- `report/3_experiment_comparison.png` — Accuracy and F1 comparison.
-- `report/4_confidence_histogram.png` and `report/5_roc_precision_recall.png` — additional diagnostics.
-- `report/errors.txt` — three most confident incorrect predictions with review-specific explanations.
-- `report/word_highlighting.html` — examples with influential individual words highlighted.
-
-The dataset is not copied into this folder or committed to Git. All project code, model output and generated reports are kept under `imdb/Daniels/`.
+- `imdb_project.py` — datu apstrāde, eksperimenti, apmācība un interaktīvā prognoze.
+- `build_one_page.py` — visu rezultātu apkopošana vienā HTML lapā.
+- `imdb_viss_viena_lapa.html` — gatavā vizuālā atskaite.
+- `report.md`, `report/` un `training_samples.txt` — tekstuālie rezultāti un grafiku avoti.
+- `imdb_model.joblib` — saglabātais modelis interaktīvām prognozēm.
+- `requirements.txt` — nepieciešamās bibliotēkas.
