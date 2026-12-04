@@ -67,7 +67,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "file", nargs="?", type=Path,
-        default=Path(__file__).with_name("maze_25x41.txt"),
+        default=Path(__file__).resolve().with_name("mazes") / "maze_25x41.txt",
         help="Maze file (default: maze_25x41.txt).",
     )
     parser.add_argument("-o", "--output", type=Path, help="Save the solution to a file.")

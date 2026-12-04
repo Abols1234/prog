@@ -8,6 +8,9 @@ from maze_visualizer import ALGORITHMS, Replay, export_solution, generate_maze, 
 from solve_maze import solve_maze
 
 
+MAZES = Path(__file__).with_name("mazes")
+
+
 class MazeTests(unittest.TestCase):
     def assert_route(self, maze, path):
         self.assertTrue(path)
@@ -20,7 +23,8 @@ class MazeTests(unittest.TestCase):
             self.assertEqual(abs(a[0]-b[0]) + abs(a[1]-b[1]), 1)
 
     def test_search_real_and_generated_mazes(self):
-        mazes = [read_maze(file) for file in Path(__file__).parent.glob("maze_*.txt")]
+        mazes = [read_maze(file) for file in sorted(MAZES.glob("maze_*.txt"))]
+        self.assertEqual({(len(maze), len(maze[0])) for maze in mazes}, {(15, 25), (25, 41), (201, 301)})
         mazes += [generate_maze(15, 25, loops=loops, seed=seed)
                   for loops in (False, True) for seed in range(8)]
         for maze in mazes:
@@ -78,7 +82,7 @@ class MazeTests(unittest.TestCase):
             self.assertTrue(all(row[0] == row[-1] == "#" for row in maze))
 
     def test_exports(self):
-        maze = read_maze(Path(__file__).with_name("maze_25x41.txt"))
+        maze = read_maze(MAZES / "maze_25x41.txt")
         path = solve_maze(maze)
         text = export_solution(maze, path, ".txt")
         self.assertEqual(text.count("."), len(path)-2)
@@ -88,7 +92,7 @@ class MazeTests(unittest.TestCase):
         self.assertEqual(len(line.attrib["points"].split()), len(path))
 
     def test_validation(self):
-        for maze in ([], [""], ["A B", "##"], ["AAB"], ["AXB"], [" "*152]):
+        for maze in ([], [""], ["A B", "##"], ["AAB"], ["AXB"], ["A" + " " * 300 + "B"]):
             with self.assertRaises(ValueError):
                 validate_maze(maze)
         validate_maze(["A#B"])  # Unsolvable maps can still be opened and edited.
