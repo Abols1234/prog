@@ -1,6 +1,11 @@
 """3. solis: uzlabojumu eksperimenti virs bāzes modeļa."""
-import json
 import os
+import sys
+
+# load_data.py atrodas mapē imdb/ (viena līmeņa augstāk)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+import json
 
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression

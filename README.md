@@ -2,40 +2,36 @@
 
 ## Iesniegtie darbi
 
-Atjaunots 2026-12-04 13:41. **X** — darba faili ir repozitorijā, **–** — nav iesniegts,
+Atjaunots 2026-12-04 13:58. **X** — darba faili ir repozitorijā, **–** — nav iesniegts,
 tukšs lauks — darbs vēl nav uzdots.
 Tabula rāda tikai to, vai darbs ir iesniegts, nevis tā vērtējumu.
 Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pie šī darba (cits projekts vai cits uzdevums).
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Martins Vaivods](https://github.com/meridian2016) | – ¹ | X | X | X | X ² | – |  |
-| [Pēteris Puniņš](https://github.com/pteris-biz) | – | X ³ | X | X | X | X | X |
+| [Martins Vaivods](https://github.com/meridian2016) | X | X | X | X | X | – |  |
+| [Pēteris Puniņš](https://github.com/pteris-biz) | – | X ¹ | X | X | X | X | X |
 | [Pauls Niklavs](https://github.com/EgyptPhantom) | – | X | X | X | X | – | X |
 | [Nikita Kotovs](https://github.com/Barmennk) | – | X | X | X | – | – |  |
 | [Ervīns Zalva](https://github.com/erviins64) | – | – | X | X | – | – |  |
 | [Kristers Kalniņš](https://github.com/kristersk25) | X | X | X | X | X | X | X |
-| [Gundars Vaivads](https://github.com/Guncha361) | – | X | X ⁴ | X | X | – |  |
+| [Gundars Vaivads](https://github.com/Guncha361) | – | X | X ² | X | X | – |  |
 | [Enrijs](https://github.com/EnrijsS) | X | X | – | – | – | – |  |
 | [Emīls Aivars](https://github.com/emilsaivars-web) | – | – | – | – | – | – |  |
 | [Sabīne](https://github.com/sabinjev) | – | X | X | X | – | – |  |
 | [Valters Kudiņš](https://github.com/vafuks) | – | X | – | – | X | X |  |
-| [Darja Lipatova](https://github.com/DarjaLipatova) | X ⁵ | X ⁶ | – | – | – | – |  |
+| [Darja Lipatova](https://github.com/DarjaLipatova) | X ³ | X ⁴ | – | – | – | – |  |
 | [Arturs](https://github.com/Abols1234) | X | X | X | X | X | – | X |
 | [Daniels](https://github.com/danielsdambis22) | X | X | X | X | X | – |  |
 | [Eduards Smilga](https://github.com/smilgaeduards10-dot) | X | X | X | X | – | – |  |
 
-¹ Mapē `life/Martins/` nav Game of Life programmas. Lieks fails: `blackjack.py` (cita versija nekā `blackjack/martins/bot.py`; jāatstāj viena).
+¹ Liekie faili mapē `maze/Peteris/`: `kara-spele.py` (cita spēle), `pirmais.py` un `Untitled-1.py` (citi uzdevumi).
 
-² Atskaite ir ierakstīta arī ārpus savas mapes: `imdb/report/report.html` jāizdzēš. Mapē `imdb/Martins_Vaivods/` lieki ir `RULES.md` un `load_data.py` (kopijas no `imdb/`).
+² Bots ir failā `Gundars.py`, tāpēc turnīrs to neatrod. Jāpārsauc par `bot.py`.
 
-³ Liekie faili mapē `maze/Peteris/`: `kara-spele.py` (cita spēle), `pirmais.py` un `Untitled-1.py` (citi uzdevumi).
+³ Divas nedaudz atšķirīgas versijas: `life/game_of_life.py` un `uzdevumi/life/darja_ļipatova/game_of_life.py`. Jāatstāj viena, mapē `life/darja_lipatova/`.
 
-⁴ Bots ir failā `Gundars.py`, tāpēc turnīrs to neatrod. Jāpārsauc par `bot.py`.
-
-⁵ Divas nedaudz atšķirīgas versijas: `life/game_of_life.py` un `uzdevumi/life/darja_ļipatova/game_of_life.py`. Jāatstāj viena, mapē `life/darja_lipatova/`.
-
-⁶ Darbs ir fails `maze/Darja` bez paplašinājuma. Jāpārvieto uz `maze/darja_lipatova/` un jāpārsauc par `.py` failu.
+⁴ Darbs ir fails `maze/Darja` bez paplašinājuma. Jāpārvieto uz `maze/darja_lipatova/` un jāpārsauc par `.py` failu.
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
 

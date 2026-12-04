@@ -18,6 +18,9 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score
 
+# load_data.py atrodas mapē imdb/ (viena līmeņa augstāk)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
 from baseline import preprocess
 from load_data import get_imdb_data
 
