@@ -1,6 +1,6 @@
-# IMDB sentimenta klasifikators — Valters K
+# IMDB sentimenta klasifikators — Valters Kudiņš
 
-Uzdevums: [imdb/RULES.md](../imdb/RULES.md). Dati tiek ielādēti ar [imdb/load_data.py](../imdb/load_data.py).
+Uzdevums: [imdb/RULES.md](../RULES.md). Dati tiek ielādēti ar [imdb/load_data.py](../load_data.py).
 
 **Rezultāts uz testa kopas (25 000 atsauksmes): Accuracy 90.66 %, F1 90.66 %**
 (TF-IDF ar vārdiem un bigrammām + Logistic Regression).
