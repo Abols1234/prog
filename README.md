@@ -2,7 +2,7 @@
 
 ## Iesniegtie darbi
 
-Atjaunots 2026-12-04 13:58. **X** — darba faili ir repozitorijā, **–** — nav iesniegts,
+Atjaunots 2026-12-04 14:05. **X** — darba faili ir repozitorijā, **–** — nav iesniegts,
 tukšs lauks — darbs vēl nav uzdots.
 Tabula rāda tikai to, vai darbs ir iesniegts, nevis tā vērtējumu.
 Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pie šī darba (cits projekts vai cits uzdevums).
@@ -20,7 +20,7 @@ Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pi
 | [Emīls Aivars](https://github.com/emilsaivars-web) | – | – | – | – | – | – |  |
 | [Sabīne](https://github.com/sabinjev) | – | X | X | X | – | – |  |
 | [Valters Kudiņš](https://github.com/vafuks) | – | X | – | – | X | X |  |
-| [Darja Lipatova](https://github.com/DarjaLipatova) | X ³ | X ⁴ | – | – | – | – |  |
+| [Darja Lipatova](https://github.com/DarjaLipatova) | X | X | – | – | – | – |  |
 | [Arturs](https://github.com/Abols1234) | X | X | X | X | X | – | X |
 | [Daniels](https://github.com/danielsdambis22) | X | X | X | X | X | – |  |
 | [Eduards Smilga](https://github.com/smilgaeduards10-dot) | X | X | X | X | – | – |  |
@@ -28,10 +28,6 @@ Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pi
 ¹ Liekie faili mapē `maze/Peteris/`: `kara-spele.py` (cita spēle), `pirmais.py` un `Untitled-1.py` (citi uzdevumi).
 
 ² Bots ir failā `Gundars.py`, tāpēc turnīrs to neatrod. Jāpārsauc par `bot.py`.
-
-³ Divas nedaudz atšķirīgas versijas: `life/game_of_life.py` un `uzdevumi/life/darja_ļipatova/game_of_life.py`. Jāatstāj viena, mapē `life/darja_lipatova/`.
-
-⁴ Darbs ir fails `maze/Darja` bez paplašinājuma. Jāpārvieto uz `maze/darja_lipatova/` un jāpārsauc par `.py` failu.
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
 
