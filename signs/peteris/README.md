@@ -10,6 +10,10 @@ python signs/peteris/train.py      # B: 6 eksperimenti, ~30 min uz CPU, saglabā
 python signs/peteris/evaluate.py   # testa kopa + report/report.html
 ```
 
+Papildus (nav obligāts): `python signs/peteris/gallery.py` izveido `report/gallery.html` — galeriju ar visām 43 zīmēm un
+testa precizitāti pa klasēm. Galerija ielādē attēlus no `signs/data/gtsrb/` (relatīvs ceļš), tāpēc tā darbojas tikai ar
+lejupielādētiem datiem un nav daļa no iesniedzamās atskaites.
+
 PyTorch, `seed=42`, treniņš/validācija dalīti pa sērijām (`split_train_val`), attēli 32×32.
 
 ## Modelis

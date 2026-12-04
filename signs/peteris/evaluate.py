@@ -12,7 +12,8 @@ import numpy as np
 import torch
 from sklearn.metrics import confusion_matrix, f1_score
 
-from common import CLASS_NAMES, DATA_DIR, HERE, NUM_CLASSES, SEED, get_gtsrb_data, load_images, make_model, normalize, predict
+from common import (CLASS_NAMES, DATA_DIR, HERE, NUM_CLASSES, SEED, get_gtsrb_data, load_images, make_model,
+                    normalize, predict)
 
 REPORT = HERE / "report"
 
@@ -65,7 +66,7 @@ def main():
     # 3. Treniņa līknes (labākais eksperiments)
     h = curves[best["name"]]
     ep = np.arange(1, len(h["val_loss"]) + 1)
-    over = int(np.argmin(h["val_loss"])) + 1   # kur val loss beidz krist
+    over = int(np.argmin(h["val_loss"])) + 1   # kur val loss ir vismazākais
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 3.8))
     a1.plot(ep, h["train_loss"], label="treniņš"); a1.plot(ep, h["val_loss"], label="validācija")
     a1.axvline(over, ls="--", c="gray"); a1.set_title(f"Loss (min val loss: {over}. epoha)"); a1.legend()
@@ -74,6 +75,11 @@ def main():
     for a in (a1, a2):
         a.set_xlabel("epoha"); a.grid(alpha=.3)
     savefig("curves.png")
+    gap = h["train_acc"][over - 1] - h["val_acc"][over - 1]
+    curve_text = (f"Validācijas loss minimums ir {over}. epohā (punktētā līnija). Tajā epohā treniņa accuracy ir "
+                  f"{h['train_acc'][over - 1]:.1%}, validācijas {h['val_acc'][over - 1]:.1%}. "
+                  + ("Plaisa ir maza, būtiskas pārmācīšanās nav (to mazina BatchNorm, Dropout un augmentācija)."
+                     if gap < 0.02 else "Plaisa ir liela: no šīs epohas sākas pārmācīšanās."))
 
     # 4. Minēšanas režģis: 16 testa zīmes, tostarp tumšākās
     brightness = x_te.float().mean((1, 2, 3))
@@ -133,12 +139,12 @@ def main():
         ("class_sizes.png", "Klašu lielumi treniņa kopā",
          f"Klases ir ļoti nelīdzsvarotas: no {counts.min()} līdz {counts.max()} attēliem, tāpēc vienas accuracy nepietiek."),
         ("samples.png", "Viens attēls no katras klases", "Attēli atšķiras pēc izmēra, spilgtuma un asuma."),
-        ("curves.png", "Treniņa līknes", f"Validācijas loss minimums ir {over}. epohā; pēc tam sākas pārmācīšanās, "
-                                          "ja treniņa loss turpina kristies, bet validācijas ne."),
+        ("curves.png", "Treniņa līknes", curve_text),
         ("guess_grid.png", "Zīmju minēšanas režģis", "Pirmās 4 zīmes ir testa kopas tumšākās. Zaļš — pareizi, sarkans — kļūda."),
         ("confusion_matrix.png", "Kļūdu matrica", f"Biežāk jauktie pāri: {html.escape(pair_txt)}."),
         ("feature_maps.png", "Pirmā Conv2D slāņa feature maps",
-         "Daži filtri izceļ malas un kontūras, citi — krāsu laukumus (sarkano apmali un baltu aizpildījumu)."),
+         "Filtri uz STOP zīmes dod dažādus attēlus: daži izceļ zīmes ārējo kontūru, citi burtu malas; atšķiras arī "
+         "tas, vai zīme kļūst gaišāka vai tumšāka par fonu."),
         ("worst_errors.png", "3 pārliecīgākās kļūdas", html.escape(" | ".join(err_lines))),
     ]
     toc = "".join(f'<li><a href="#f{i}">{i}. att. {t}</a></li>' for i, (_, t, _) in enumerate(figs, 1))
