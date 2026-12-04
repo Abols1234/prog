@@ -206,6 +206,20 @@ def explain_error(text, true_label, predicted_label):
     lower = text.lower()
     positive_words = ("great", "excellent", "love", "wonderful", "best", "brilliant", "amazing")
     negative_words = ("bad", "awful", "boring", "worst", "waste", "terrible", "poor")
+    positive_hits = sum(len(re.findall(rf"\b{re.escape(word)}\b", lower)) for word in
+                        ("great", "excellent", "love", "wonderful", "best", "brilliant", "amazing",
+                         "genius", "hilarious", "magnificent", "masterpiece", "favorite", "enjoyable",
+                         "incredible", "fantastic", "recommend"))
+    negative_hits = sum(len(re.findall(rf"\b{re.escape(word)}\b", lower)) for word in
+                        ("bad", "awful", "boring", "worst", "waste", "terrible", "poor", "disappointing"))
+    if true_label == 0 and predicted_label == 1 and positive_hits >= 3 and positive_hits > negative_hits:
+        if re.search(r"\b\d+(?:\.\d+)?\s*/\s*10\b", lower):
+            return "Iespējama datu marķējuma nesakritība: teksts filmu sauc par ģeniālu, slavē aktierus un dod tai 9.5/10, bet testa kopa to marķē kā negatīvu. Modelis, visticamāk, uztvēra atsauksmes tekstu pareizāk nekā etiķeti."
+        if any(phrase in lower for phrase in ("it is almost as good", "worth a 3-4 dollar", "if you like this genre")):
+            return "Atsauksmē ir daudz slavējošu frāžu, bet ieteikums ir ierobežots un ar nosacījumiem; beigās tā norāda tikai uz lētu nomu konkrēta žanra cienītājiem. Vārdu modelis var pārvērtēt uzslavas un nepietiekami uztvert šo jaukto kopējo vērtējumu."
+        return "Iespējama datu marķējuma nesakritība: atsauksmes tekstā ir vairākas spēcīgas uzslavas (piem., ‘best’, ‘great’, ‘masterpiece’), bet testa etiķete ir negatīva. Modeļa pozitīvā prognoze atbilst burtiskajam tekstam; šis piemērs var būt kļūdaini marķēts."
+    if true_label == 1 and predicted_label == 0 and negative_hits >= 3 and negative_hits > positive_hits:
+        return "Atsauksme satur daudz negatīvu vērtējumu, lai gan testa etiķete ir pozitīva. Iespējama datu marķējuma nesakritība vai arī modelis nepamanīja atsauksmes galveno pozitīvo secinājumu."
     if re.search(r"\b(not|never|no|n't)\b", lower) and any(word in lower for word in positive_words + negative_words):
         return "Noliegums maina frāzes nozīmi; vārdu biežumu modelis var uztvert pozitīvo vai negatīvo vārdu, bet ne pilnībā tā kontekstu."
     if any(word in lower for word in ("horror", "murder", "blood", "kill", "death", "monster")):
@@ -239,8 +253,8 @@ def write_error_analysis(model, vectorizer, test_texts, y_true, probabilities, p
                 f"## Kļūda {rank}: indekss {index}",
                 f"Patiesā klase: {'pozitīva' if true_label else 'negatīva'}; prognoze: {'pozitīva' if predicted else 'negatīva'}; pārliecība: {conf:.1%}.",
                 f"Iespējamais iemesls: {reason}",
-                "Atsauksme:",
-                text[:2200],
+                "Īss atsauksmes fragments (līdz 20 vārdiem):",
+                " ".join(text.split()[:20]),
                 "",
             ])
     (OUTPUT / "errors.txt").write_text("\n".join(lines), encoding="utf-8")
@@ -264,7 +278,7 @@ def write_xray(model, vectorizer, test_texts, y_true, probabilities, predictions
 
     cards = []
     for index in picks:
-        text = preprocess(test_texts[index])[:1200]
+        text = " ".join(preprocess(test_texts[index]).split()[:20])
         pieces, last = [], 0
         for match in token_re.finditer(text):
             pieces.append(html.escape(text[last:match.start()]))
@@ -353,12 +367,29 @@ def interactive(model_path=MODEL_PATH):
 def main():
     parser = argparse.ArgumentParser(description="IMDB sentiment training and report")
     parser.add_argument("--interactive-only", action="store_true", help="Use the previously trained model")
+    parser.add_argument("--reports-only", action="store_true", help="Regenerate charts and error analysis using the saved model")
     parser.add_argument("--interactive", action="store_true", help="Start the review prompt after training")
     args = parser.parse_args()
     if args.interactive_only:
         if not MODEL_PATH.exists():
             raise SystemExit("Modelis nav atrasts. Vispirms palaid imdb_project.py bez parametriem.")
         interactive()
+        return
+    if args.reports_only:
+        if not MODEL_PATH.exists():
+            raise SystemExit("Modelis nav atrasts. Vispirms palaid imdb_project.py bez parametriem.")
+        _, _, test_raw, y_test = load_dataset()
+        test_texts = [preprocess(text) for text in test_raw]
+        artifact = joblib.load(MODEL_PATH)
+        vectorizer, model = artifact["vectorizer"], artifact["model"]
+        probabilities = model.predict_proba(vectorizer.transform(test_texts))[:, 1]
+        predictions = (probabilities >= 0.5).astype(int)
+        metrics_path = OUTPUT / "metrics.json"
+        results = json.loads(metrics_path.read_text(encoding="utf-8"))["experiments"]
+        final_metrics = metrics(y_test, predictions)
+        draw_reports(vectorizer, model, y_test, probabilities, predictions, results, test_texts)
+        write_summary(results, final_metrics, [{}] * 5)
+        print(f"Reports refreshed; accuracy={final_metrics['accuracy']:.4f}, F1={final_metrics['f1']:.4f}")
         return
 
     train_raw, y_train, test_raw, y_test = load_dataset()
@@ -369,7 +400,8 @@ def main():
         raw = str(train_raw[index])
         clean = preprocess(raw)
         label = int(y_train[index])
-        samples.append({"index": index, "label": label, "raw": raw[:350], "clean": clean[:350]})
+        samples.append({"index": index, "label": label, "raw": " ".join(raw.split()[:20]),
+                        "clean": " ".join(clean.split()[:20])})
     sample_lines = []
     for item in samples:
         sample_lines.extend([

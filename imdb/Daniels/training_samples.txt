@@ -1,19 +1,19 @@
 Index 20952 | class=1 (positive)
-RAW:   Arguably this is a very good "sequel", better than the first live action film 101 Dalmatians. It has good dogs, good actors, good jokes and all right slapstick! <br /><br />Cruella DeVil, who has had some rather major therapy, is now a lover of dogs and very kind to them. Many, including Chloe Simon, owner of one of the dogs that Cruella once tried
-CLEAN: arguably this is a very good "sequel", better than the first live action film 101 dalmatians. it has good dogs, good actors, good jokes and all right slapstick! cruella devil, who has had some rather major therapy, is now a lover of dogs and very kind to them. many, including chloe simon, owner of one of the dogs that cruella once tried to kill, do
+RAW: Arguably this is a very good "sequel", better than the first live action film 101 Dalmatians. It has good dogs,
+CLEAN: arguably this is a very good "sequel", better than the first live action film 101 dalmatians. it has good dogs,
 
 Index 3648 | class=0 (negative)
-RAW:   It's a good thing I didn't watch this while i was pregnant.I definitely would have cried my eyes out and/or vomit. It was Kind of gruesome mainly disturbing. I personally thought the baby was adorable in its own twisted little way.However as a mom I cringed when Beth stabbed herself in the stomach and when Virgina aborted the child during her 3rd t
-CLEAN: it's a good thing i didn't watch this while i was pregnant.i definitely would have cried my eyes out and/or vomit. it was kind of gruesome mainly disturbing. i personally thought the baby was adorable in its own twisted little way.however as a mom i cringed when beth stabbed herself in the stomach and when virgina aborted the child during her 3rd t
+RAW: It's a good thing I didn't watch this while i was pregnant.I definitely would have cried my eyes out and/or
+CLEAN: it's a good thing i didn't watch this while i was pregnant.i definitely would have cried my eyes out and/or
 
 Index 819 | class=0 (negative)
-RAW:   This has to be the worst movie I have seen. Madsen fans don't be drawn into this like I was. He is only in it for a maximum of five minutes. This movie is so bad that the only reason why you would watch it is if all the rest of the movies on earth as well as t.v. had been destroyed.
-CLEAN: this has to be the worst movie i have seen. madsen fans don't be drawn into this like i was. he is only in it for a maximum of five minutes. this movie is so bad that the only reason why you would watch it is if all the rest of the movies on earth as well as t.v. had been destroyed.
+RAW: This has to be the worst movie I have seen. Madsen fans don't be drawn into this like I was.
+CLEAN: this has to be the worst movie i have seen. madsen fans don't be drawn into this like i was.
 
 Index 24299 | class=1 (positive)
-RAW:   "Scarface" has a major cult following even now, 22 years after its release.<br /><br />It has also been widely criticized as being very tacky, unrefined, over-the-top and all bloated up! These are people who compare Scarface to The Godfather movies. It is true that on the technical front, (cinematography, screenplay, direction, etc.) Scarface is wa
-CLEAN: "scarface" has a major cult following even now, 22 years after its release. it has also been widely criticized as being very tacky, unrefined, over-the-top and all bloated up! these are people who compare scarface to the godfather movies. it is true that on the technical front, (cinematography, screenplay, direction, etc.) scarface is way behind 't
+RAW: "Scarface" has a major cult following even now, 22 years after its release.<br /><br />It has also been widely criticized
+CLEAN: "scarface" has a major cult following even now, 22 years after its release. it has also been widely criticized as
 
 Index 9012 | class=0 (negative)
-RAW:   Being born in the 1960's I grew up watching the TV "Movies of the Week" in the early 70's and loved the creepy movies that were routinely shown including "Crowhaven Farm", "Bad Ronald", "Satan's School for Girls", "Kolchak the Night Stalker", etc, but this one is just plain dumb.This is obviously the writer's trying to capitalize on the horrific Ma
-CLEAN: being born in the 1960's i grew up watching the tv "movies of the week" in the early 70's and loved the creepy movies that were routinely shown including "crowhaven farm", "bad ronald", "satan's school for girls", "kolchak the night stalker", etc, but this one is just plain dumb.this is obviously the writer's trying to capitalize on the horrific ma
+RAW: Being born in the 1960's I grew up watching the TV "Movies of the Week" in the early 70's and
+CLEAN: being born in the 1960's i grew up watching the tv "movies of the week" in the early 70's and
