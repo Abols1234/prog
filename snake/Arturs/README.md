@@ -16,6 +16,10 @@ Vidēji āboli 20 spēlēs katrā kartē ar turnīra sēklām 42–61 (ε = 0, l
 | Bāze E1: `basic_features`, karte_1 | 17,7 | 2,8 | 0,9 | 7,1 | 1,2 |
 | **Labākais E7** | **51,6** | **51,0** | **40,6** | **47,7** | **17,9** |
 
+Kopīgais turnīrs (`python tournament.py`) aģentam no `q_table.json` dod 53,2 / 51,9 / 41,0, vidēji **48,7**.
+Atšķirība no tabulas augstāk rodas tāpēc, ka failā Q vērtības ir noapaļotas līdz 4 zīmēm, un dažos līdzīgos
+gadījumos tas maina gājienu.
+
 Labākais aģents apēd ~6,7× vairāk nekā bāze. Savā kartē, kurā tas nav trenēts, tas apēd 17,9 ābolus (bāze 1,2).
 
 ## Palaišana

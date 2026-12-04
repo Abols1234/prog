@@ -254,7 +254,7 @@ def write_html(results, rand, gif_scores, snap_avg, path):
         (None, f"Pirms un pēc: čūska pēc 10, 100 un 1000 spēlēm un gala tabula ({GIF_MAP}, sēkla 42)",
          f"Pēc 10 un 100 spēlēm tabula vēl gandrīz tukša, un čūska drīz nomirst (vidēji {fmt(snap_avg[10])} un "
          f"{fmt(snap_avg[100])} āboli). Pēc 1000 spēlēm tā jau iet uz ābolu (vidēji {fmt(snap_avg[1000])}), "
-         f"bet vēl bieži ieķeras pie sienas; gala tabula ({BEST}) sienu apiet un apēd vidēji {fmt(snap_avg['final'])}."),
+         f"bet vēl ātri iet bojā; gala tabula ({BEST}) apēd vidēji {fmt(snap_avg['final'])}."),
         ("comparison.png", "Salīdzinājums visās kartēs",
          f"Nejaušais aģents gandrīz neko neapēd ({fmt(avg3_rand)}), bāze E1 ({fmt(avg3['E1'])}) labi spēlē tikai kartē, "
          f"kurā trenēta, bet {best['name']} ({fmt(avg3[best['name']])}) spēlē labi arī kartēs ar sienām. Savā kartē, "
