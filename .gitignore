@@ -1,3 +1,13 @@
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Lokāli lejupielādētie dati
+*.parquet
+*.csv
+*.gz
+data/
+
+# Uztrenēti neironu tīklu svari
+*.pt
+*.keras

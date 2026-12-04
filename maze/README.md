@@ -1,29 +1,30 @@
-# Maze
+# Labirints
 
-A small Python / Tkinter maze solver. No third-party packages are needed. The interface is in English.
+Uzdevums un kartes formāts: [RULES.md](RULES.md).
 
-```sh
-python3 uzdevumi/maze/maze_visualizer.py
-```
+Kopīgās kartes: `maze_15x25.txt`, `maze_25x41.txt`, `maze_201x301.txt`.
 
-Pass a text file as the first argument to open another maze.
+| Mape | Programma |
+|---|---|
+| [Enrijs](Enrijs/) | `pacman_maze.py` |
+| [Gundars](Gundars/) | `solve_maze.py` |
+| [Kristers](Kristers/) | `maze_game.py` |
+| [Martins](Martins/) | `pacman.py`, `solve_maze.py` |
+| [nikita](nikita/) | `maze_visualizer.py`, `solve_maze.py` |
+| [Pauls](Pauls/) | `Maze_visualizer.py` |
+| [Peteris](Peteris/) | `maze_game.py`, `maze_game_25x41.py` |
+| [Sabine](Sabine/) | `sabine_15x25.py`, `sabine_25x41.py` |
+| [Valters K](Valters%20K/) | `pacman.py` |
 
-Use **Play**, **Reset**, the algorithm selector and timeline to explore the maze. **Space** pauses playback; **← / →** steps backward or forward. Click a visited cell to inspect its path.
+## Kur to izmanto praksē
 
-Additional tools are in the menu:
+Ceļa meklēšana grafā: BFS, DFS, A*.
 
-- **File** — open, save or export a solution as SVG / TXT.
-- **Search** — explore all branches, compare algorithms or shade cells by distance.
-- **Maze** — generate a maze, choose its size or enable the editor.
-
-In the editor, choose a tool and draw walls or erase corridors. Click to move A or B. Press **Done** to return to search. Save changes through **File → Save maze**.
-
-The text format uses `#` for walls, spaces for corridors, `A` for start and `B` for goal. Rows must have equal length, with exactly one A and B. Movement is horizontal or vertical. BFS and A* find shortest paths; DFS may find a longer path. Unsolvable maps can be edited.
-
-In comparison mode the table shows complete search results; boards advance by the same number of events. Search timing excludes animation. Distance shading represents shortest walking distance from A.
-
-Checks:
-
-```sh
-python3 -m unittest discover -s uzdevumi/maze -p 'test_*.py'
-```
+| Joma | Kā tas izpaužas |
+|---|---|
+| Navigācija | krustojumi ir virsotnes, ceļi — šķautnes ar garumu vai laiku |
+| Robotputekļsūcēji un noliktavu roboti | telpas karte ir režģis ar šķēršļiem |
+| Datortīklu maršrutēšana | pakete meklē lētāko ceļu starp maršrutētājiem |
+| Spēļu varoņi | pretinieks atrod ceļu līdz spēlētājam |
+| Elektronikas plates | celiņu izvietošana bez krustošanās |
+| Evakuācijas plānošana | īsākais ceļš no katras telpas līdz izejai |
