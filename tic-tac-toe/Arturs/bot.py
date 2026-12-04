@@ -55,6 +55,9 @@ V_THREAT = 10_000               # rada vismaz četrinieku (vai labāk)
 BEAM = (14, 10, 8, 7, 6, 6, 5, 5, 5, 5, 5, 5)
 VCF_DEPTH = 10
 VCF_NODES = 400
+# Atklātnē X (pirmais spēlētājs) parasti ir pārākumā, un sākuma novērtējumi ir mazi un trokšņaini,
+# tāpēc O ņem tikai tad, ja tas ir skaidri labāks.
+O_MARGIN = 100
 
 
 def _idx(r, c):
@@ -188,6 +191,7 @@ class Game:
                     self.make(r * N + c, v)
         self.deadline = float("inf")
         self.nodes = 0
+        self.depth_done = 0
 
     def make(self, i, p):
         b = self.b
@@ -260,6 +264,10 @@ class Game:
             return "win2", mine[:1]
         if any(m[2] >= V_OPEN4 for m in moves):
             defence = [m for m in moves if m[3] >= L_FOUR or m[2] >= V_THREAT]
+            return None, defence or moves
+        if any(m[2] >= V_33 for m in moves):
+            # pretinieks draud ar 4-3 vai 3-3: aizsargājas vai uzbrūk ar četrinieku / atvērtu četrinieku
+            defence = [m for m in moves if m[3] >= L_FOUR or m[1] >= V_33 or m[2] >= PTS[L_OPEN3]]
             return None, defence or moves
         return None, None
 
@@ -388,6 +396,7 @@ class Game:
                 break                 # uzvara atrasta vai zaudē visi gājieni
             order = {i: k for k, (_, i) in enumerate(ranking)}
             root.sort(key=lambda m: order[m[4]])
+            self.depth_done = depth
             depth += 1
             if time.perf_counter() - start > (search_end - start) * 0.45:
                 break                 # nākamais dziļums noteikti neiekļausies
@@ -452,7 +461,7 @@ def _value_for_o(board, time_limit):
 def swap2_respond(board):
     try:
         v = _value_for_o(board, 0.4)
-        return {"action": "TAKE_O"} if v >= 0 else {"action": "TAKE_X"}
+        return {"action": "TAKE_O"} if v > O_MARGIN else {"action": "TAKE_X"}
     except Exception:
         return {"action": "TAKE_O"}
 
@@ -460,7 +469,7 @@ def swap2_respond(board):
 def swap2_final_choice(board):
     try:
         v = _value_for_o(board, 0.4)
-        return "O" if v >= 0 else "X"
+        return "O" if v > O_MARGIN else "X"
     except Exception:
         return "O"
 
