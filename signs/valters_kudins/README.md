@@ -1,4 +1,4 @@
-# Ceļa zīmju atpazīšana (GTSRB) — Valters K
+# Ceļa zīmju atpazīšana (GTSRB) — Valters Kudiņš
 
 Uzdevums: [signs/RULES.md](../RULES.md).
 
@@ -11,7 +11,7 @@ CNN no nulles (PyTorch), 3 Conv2D slāņi, 48×48 attēli.
 
 ```bash
 pip install pandas pillow matplotlib scikit-learn torch torchvision
-cd "signs/Valters K"
+cd signs/valters_kudins
 python live.py       # A. grafiskā vide: logs ar treniņu tiešraidē (~1–2 min)
 python train.py      # B. visi eksperimenti (~20 min ar GPU), saglabā svarus un līknes
 python evaluate.py   # B. gala vērtējums testa kopā + report/report.html

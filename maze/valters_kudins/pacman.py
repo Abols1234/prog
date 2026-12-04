@@ -1,8 +1,8 @@
 """PACMAN / Maze Lab — dators atrod un iziet ceļu no A līdz B.
 
-Palaišana: python uzdevumi/maze/pacman.py
-Pārbaude bez loga: python uzdevumi/maze/pacman.py --check
-Vajadzīgs tikai Python ar tkinter. Kartes tiek lasītas no šī faila mapes.
+Palaišana: python maze/valters_kudins/pacman.py
+Pārbaude bez loga: python maze/valters_kudins/pacman.py --check
+Vajadzīgs tikai Python ar tkinter. Kartes tiek lasītas no kopīgās maze/ mapes.
 
 SPACE — sākt/pauze, N — viens solis, R — no sākuma, M — nākamā karte.
 1/2/3 — BFS/A*/DFS, +/- — ātrums, V — izpētes slānis, H — maršruts.
@@ -27,6 +27,7 @@ from typing import Callable
 
 Cell = tuple[int, int]
 HERE = Path(__file__).resolve().parent
+MAPS_DIR = HERE.parent  # kopīgā maze/ mape ar maze_*.txt kartēm
 DIRECTIONS = ((0, 1), (1, 0), (0, -1), (-1, 0))
 ALGORITHMS = ("BFS", "A*", "DFS")
 SPEEDS = (0.5, 1.0, 2.0, 4.0, 8.0)
@@ -311,7 +312,7 @@ class PacmanApp:
         was_paused = self.paused
         self.paused = True
         path = filedialog.askopenfilename(
-            parent=self.root, title="Atvērt teksta labirintu", initialdir=HERE,
+            parent=self.root, title="Atvērt teksta labirintu", initialdir=MAPS_DIR,
             filetypes=[("Labirinta teksta fails", "*.txt"), ("Visi faili", "*.*")],
         )
         if path:
@@ -921,11 +922,21 @@ def main() -> int:
     parser.add_argument("--map", type=Path, help="Cita labirinta .txt faila ceļš")
     parser.add_argument("--check", action="store_true", help="Pārbaudīt kartes bez grafiskā loga")
     args = parser.parse_args()
-    paths = [args.map] if args.map else sorted(HERE.glob("maze_*.txt"))
+    paths = [args.map] if args.map else sorted(MAPS_DIR.glob("maze_*.txt"))
     try:
         if not paths:
-            raise ValueError(f"Mapē {HERE} nav atrasts neviens maze_*.txt fails.")
-        maps = [Maze.load(path) for path in paths]
+            raise ValueError(f"Mapē {MAPS_DIR} nav atrasts neviens maze_*.txt fails.")
+        if args.map:
+            maps = [Maze.load(args.map)]
+        else:
+            maps = []
+            for path in paths:  # kopīgajā mapē var būt kartes, kas ir par lielu šim logam
+                try:
+                    maps.append(Maze.load(path))
+                except ValueError as error:
+                    print(f"Izlaista {path.name}: {error}", file=sys.stderr)
+            if not maps:
+                raise ValueError(f"Mapē {MAPS_DIR} nav nevienas derīgas kartes.")
     except (OSError, ValueError, UnicodeError) as error:
         print(f"Kļūda: {error}", file=sys.stderr)
         return 1

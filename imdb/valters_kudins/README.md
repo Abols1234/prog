@@ -1,4 +1,4 @@
-# IMDB sentimenta klasifikators — Valters K
+# IMDB sentimenta klasifikators — Valters Kudiņš
 
 Uzdevums: [imdb/RULES.md](../RULES.md). Dati tiek ielādēti ar [imdb/load_data.py](../load_data.py).
 
