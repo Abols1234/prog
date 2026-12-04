@@ -45,6 +45,10 @@ mazāku regularizāciju, tāpēc modelis vairāk uzticas daudzajām bigrammām.
 
 ## Grafiskā atskaite (mapē `atskaite/`)
 
+**Visa atskaite ir vienā failā [atskaite/rentgens.html](atskaite/rentgens.html):** rezultātu tabula, visi
+grafiki, savu teikumu pārbaude, kļūdas un teksta rentgens. Grafiki ir iekļauti pašā HTML failā, tāpēc
+to var atvērt jebkurā pārlūkā vai ielikt internetā bez pārējiem failiem.
+
 | Fails | Kas redzams |
 |---|---|
 | `1_top_vardi.png` | 15 pozitīvākie un 15 negatīvākie vārdi un frāzes |

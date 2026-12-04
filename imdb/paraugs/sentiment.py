@@ -14,6 +14,7 @@ Palaišana (no jebkuras mapes):
 """
 
 import argparse
+import base64
 import html
 import os
 import random
@@ -295,65 +296,203 @@ def plot_length(test_raw, test_y, proba):
     save(fig, "6_garums.png")
 
 
-def write_xray(model, test_raw, test_y, proba, error_idx):
-    """HTML ar atsauksmēm, kur katrs vārds iekrāsots pēc tā svara modelī."""
+DEMO_REVIEWS = [
+    "An absolute masterpiece, I loved every minute of it.",
+    "This movie was not good at all, a total waste of time.",
+    "The acting was fine but the plot made no sense.",
+    "Oh great, another two hours of my life I will never get back.",
+    "I expected to hate it, but it turned out to be surprisingly charming.",
+]
+
+FIGURES = [
+    ("3_eksperimenti.png", "Eksperimentu salīdzinājums",
+     "Kā mainās precizitāte no bāzes modeļa līdz uzlabotajam. Pārtrauktā līnija ir 90% mērķis."),
+    ("1_top_vardi.png", "Svarīgākie vārdi un frāzes",
+     "15 pazīmes ar lielāko pozitīvo (zaļas) un negatīvo (sarkanas) svaru gala modelī."),
+    ("2_kludu_matrica.png", "Kļūdu matrica",
+     "Diagonālē ir pareizi atpazītās atsauksmes, ārpus tās — sajauktās."),
+    ("4_parliecība.png", "Pārliecības sadalījums",
+     "Vidū, kur modelis šaubās, kļūdu (sarkanas) daļa ir liela. Pie malām kļūdu ir maz, bet tās ir — "
+     "tur modelis kļūdās ļoti pārliecināti."),
+    ("5_roc_pr.png", "ROC un Precision-Recall līknes",
+     "Kā mainās kļūdu veidi, ja maina slieksni 50% vietā. AUC tuvu 1 nozīmē, ka modelis labi atdala klases."),
+    ("6_garums.png", "Atsauksmes garums",
+     "Negatīvo daļa un precizitāte gandrīz nav atkarīga no atsauksmes garuma."),
+]
+
+
+def embed_png(name):
+    with open(os.path.join(REPORT_DIR, name), "rb") as f:
+        return "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
+
+
+def write_report(model, test_raw, test_y, proba, error_idx, results, best_c):
+    """Viena HTML lapa ar visu atskaiti. Attēli ir iekļauti pašā failā, tāpēc lapu var atvērt jebkur."""
     coef = model[-1].coef_[0]
     vocab = model[0].vocabulary_
     scale = np.percentile(np.abs(coef), 99.5)
     token = re.compile(r"(?u)\b\w\w+\b")   # tas pats, ko lieto TfidfVectorizer
-
-    # 2 pareizi atpazītas īsas atsauksmes (viena pozitīva, viena negatīva) + pārliecinātākās kļūdas
-    rng = random.Random(SEED)
-    chosen = []
-    for label in (1, 0):
-        pool = [i for i in range(len(test_raw)) if test_y[i] == label
-                and int(proba[i] >= 0.5) == label and len(test_raw[i].split()) < 120]
-        chosen.append(rng.choice(pool))
-    chosen += list(error_idx)
+    esc = html.escape
 
     def paint(text):
         out, pos = [], 0
         for m in token.finditer(text):
-            out.append(html.escape(text[pos:m.start()]))
+            out.append(esc(text[pos:m.start()]))
             w = coef[vocab[m.group()]] if m.group() in vocab else 0.0
             a = min(1.0, abs(w) / scale)
             rgb = "46,158,79" if w > 0 else "209,69,59"
-            out.append(f'<span style="background:rgba({rgb},{a:.2f})" title="{w:+.2f}">'
-                       f"{html.escape(m.group())}</span>")
+            out.append(f'<span class="w" style="background:rgba({rgb},{a:.2f})" title="svars {w:+.2f}">'
+                       f"{esc(m.group())}</span>")
             pos = m.end()
-        out.append(html.escape(text[pos:]))
+        out.append(esc(text[pos:]))
         return "".join(out)
 
-    parts = []
-    for i in chosen:
+    def chips(items):
+        return "".join(f'<span class="chip {"pos" if c > 0 else "neg"}">{esc(w)} {c:+.2f}</span>'
+                       for w, c in items)
+
+    def card(i, title):
         p = proba[i]
         ok = int(p >= 0.5) == test_y[i]
-        parts.append(
-            f'<div class="card"><div class="head {"ok" if ok else "bad"}">'
-            f"Patiesībā: <b>{LABELS[test_y[i]]}</b> · modelis: <b>{LABELS[int(p >= 0.5)]}</b> "
-            f"· pozitīvas varbūtība {p:.1%} · {'pareizi' if ok else 'KĻŪDA'}</div>"
-            f"<p>{paint(clean(test_raw[i]))}</p></div>")
+        cleaned = clean(test_raw[i])
+        return (f'<article class="card"><header class="{"ok" if ok else "bad"}"><b>{title}</b>'
+                f"<span>patiesībā <b>{LABELS[test_y[i]]}</b> · modelis <b>{LABELS[int(p >= 0.5)]}</b>"
+                f" · pozitīvas varbūtība <b>{p:.1%}</b></span></header>"
+                f'<div class="chips">{chips(contributions(model, cleaned)[:8])}</div>'
+                f'<p class="text">{paint(cleaned)}</p></article>')
+
+    # --- skaitļi
+    final = results[-1]
+    base = results[0]
+    pred = (proba >= 0.5).astype(int)
+    y = np.asarray(test_y)
+    tn, fp = int(((pred == 0) & (y == 0)).sum()), int(((pred == 1) & (y == 0)).sum())
+    fn, tp = int(((pred == 0) & (y == 1)).sum()), int(((pred == 1) & (y == 1)).sum())
+
+    # --- eksperimentu tabula
+    lo = min(r["accuracy"] for r in results) - 0.01
+    hi = max(r["accuracy"] for r in results)
+    rows = []
+    for r in results:
+        width = (r["accuracy"] - lo) / (hi - lo) * 100
+        best = ' class="best"' if r is final else ""
+        rows.append(f"<tr{best}><td>{esc(r['name'])}</td>"
+                    f'<td class="num">{r["accuracy"]:.2%}</td><td class="num">{r["f1"]:.2%}</td>'
+                    f'<td class="num">{r["features"]:,}</td>'
+                    f'<td class="bar"><i style="width:{width:.0f}%"></i></td></tr>')
+
+    # --- demonstrācijas teikumi (tas pats, ko dara interaktīvā pārbaude)
+    demo = []
+    for text in DEMO_REVIEWS:
+        p = model.predict_proba([clean(text)])[0][1]
+        label = "pozitīva" if p >= 0.5 else "negatīva"
+        demo.append(f'<tr><td>{esc(text)}</td><td class="{"pos" if p >= 0.5 else "neg"}t">{label}</td>'
+                    f'<td class="num">{max(p, 1 - p):.1%}</td>'
+                    f'<td>{chips(contributions(model, clean(text))[:4])}</td></tr>')
+
+    # --- rentgens: 2 pareizi atpazītas īsas atsauksmes
+    rng = random.Random(SEED)
+    correct_cards = []
+    for label in (1, 0):
+        pool = [i for i in range(len(test_raw)) if test_y[i] == label
+                and int(proba[i] >= 0.5) == label and len(test_raw[i].split()) < 120]
+        correct_cards.append(card(rng.choice(pool), f"Pareizi: {LABELS[label]} atsauksme"))
+    error_cards = [card(i, f"{n}. pārliecinātākā kļūda") for n, i in enumerate(error_idx, start=1)]
+
+    figures = "".join(
+        f'<figure><h3>{title}</h3><img src="{embed_png(name)}" alt="{title}"><figcaption>{caption}'
+        f"</figcaption></figure>" for name, title, caption in FIGURES)
 
     page = f"""<!DOCTYPE html>
-<html lang="lv"><head><meta charset="utf-8"><title>Teksta rentgens</title>
+<html lang="lv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMDB sentimenta klasifikators — atskaite</title>
 <style>
-body {{ font-family: Segoe UI, sans-serif; max-width: 860px; margin: 2em auto; line-height: 1.7; color: #222; }}
-.card {{ border: 1px solid #ddd; border-radius: 8px; margin: 1.2em 0; overflow: hidden; }}
-.head {{ padding: .5em 1em; font-size: .9em; }}
-.ok {{ background: #eef6ee; }} .bad {{ background: #fbeceb; }}
-p {{ padding: 0 1em; }} span {{ border-radius: 3px; padding: 0 1px; }}
-</style></head><body>
-<h1>Teksta rentgens</h1>
-<p>Katrs vārds iekrāsots pēc tā svara modelī: <span style="background:rgba(46,158,79,.8)">zaļš</span>
-— norāda uz pozitīvu, <span style="background:rgba(209,69,59,.8)">sarkans</span> — uz negatīvu.
-Jo spilgtāks, jo lielāks svars (svars redzams, uzvedot peli). Iekrāsoti tikai atsevišķi vārdi;
-modelis vērā ņem arī divu vārdu frāzes, piem., <i>not good</i>. Pirmās divas atsauksmes modelis atpazina
-pareizi, pārējās ir tās, kurās tas kļūdījās ar vislielāko pārliecību.</p>
-{"".join(parts)}
-</body></html>"""
-    with open(os.path.join(REPORT_DIR, "rentgens.html"), "w", encoding="utf-8") as f:
+:root {{ --pos: #2e9e4f; --neg: #d1453b; --ink: #1d2330; --muted: #667085; --line: #e4e7ec; --bg: #f7f8fa; }}
+* {{ box-sizing: border-box; }}
+body {{ margin: 0; font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); }}
+main {{ max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }}
+h1 {{ font-size: 30px; margin: 0 0 4px; }} h2 {{ margin: 48px 0 8px; font-size: 22px; }}
+h3 {{ margin: 0 0 8px; font-size: 17px; }}
+.lead {{ color: var(--muted); margin: 0 0 24px; }}
+nav {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }}
+nav a {{ font-size: 14px; color: var(--ink); text-decoration: none; padding: 4px 10px; border: 1px solid var(--line);
+        border-radius: 99px; background: #fff; }}
+.stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }}
+.stat {{ background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }}
+.stat b {{ display: block; font-size: 28px; }} .stat span {{ color: var(--muted); font-size: 14px; }}
+.box {{ background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 14px; }}
+th, td {{ text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }}
+th {{ color: var(--muted); font-weight: 600; }} .num {{ text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }}
+tr.best td {{ font-weight: 700; background: #f0f7f1; }}
+td.bar {{ width: 28%; }} td.bar i {{ display: block; height: 10px; background: #3b7dd8; border-radius: 3px; margin-top: 5px; }}
+.post {{ color: var(--pos); font-weight: 600; }} .negt {{ color: var(--neg); font-weight: 600; }}
+figure {{ margin: 16px 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }}
+figure img {{ max-width: 100%; height: auto; display: block; margin: 0 auto; }}
+figcaption {{ color: var(--muted); font-size: 14px; margin-top: 8px; }}
+.card {{ background: #fff; border: 1px solid var(--line); border-radius: 10px; margin: 16px 0; overflow: hidden; }}
+.card header {{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 10px 16px; font-size: 14px; }}
+.card header.ok {{ background: #eef6ee; }} .card header.bad {{ background: #fbeceb; }}
+.chips {{ padding: 10px 16px 0; }}
+.chip {{ display: inline-block; font-size: 12px; padding: 1px 8px; margin: 0 4px 4px 0; border-radius: 99px; white-space: nowrap; }}
+.chip.pos {{ background: #e3f3e7; color: #1d6b35; }} .chip.neg {{ background: #fbe4e2; color: #9b2c24; }}
+.text {{ padding: 4px 16px 12px; line-height: 1.9; }}
+.w {{ border-radius: 3px; padding: 1px 1px; }}
+.legend span {{ padding: 1px 6px; border-radius: 3px; }}
+code {{ background: #eef0f4; padding: 1px 5px; border-radius: 4px; font-size: 14px; }}
+</style></head><body><main>
+
+<h1>IMDB filmu atsauksmju sentimenta klasifikators</h1>
+<p class="lead">Modelis pēc atsauksmes teksta angļu valodā nosaka, vai tā ir pozitīva vai negatīva.
+Trenēts uz 25 000 atsauksmēm, pārbaudīts uz citām 25 000.</p>
+<nav><a href="#rezultati">Rezultāti</a><a href="#grafiki">Grafiki</a><a href="#parbaude">Savi teikumi</a>
+<a href="#kludas">Kļūdas</a><a href="#rentgens">Teksta rentgens</a></nav>
+
+<h2 id="rezultati">Rezultāti</h2>
+<div class="stats">
+  <div class="stat"><b>{final["accuracy"]:.2%}</b><span>precizitāte (accuracy), mērķis ≥ 90%</span></div>
+  <div class="stat"><b>{final["f1"]:.2%}</b><span>F1</span></div>
+  <div class="stat"><b>+{(final["accuracy"] - base["accuracy"]) * 100:.1f} pp</b><span>uzlabojums pret bāzes modeli ({base["accuracy"]:.1%})</span></div>
+  <div class="stat"><b>{fp + fn:,}</b><span>kļūdas no 25 000 ({fp:,} viltus pozitīvas, {fn:,} viltus negatīvas)</span></div>
+</div>
+<p>Gala modelis: <code>TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_df=0.9, sublinear_tf=True)</code>
+un <code>LogisticRegression(C={best_c})</code>. Parametrs C izvēlēts uz validācijas daļas no treniņa
+datiem, nevis uz testa kopas.</p>
+<div class="box"><table>
+<tr><th>Eksperiments</th><th class="num">Accuracy</th><th class="num">F1</th><th class="num">Pazīmes</th><th></th></tr>
+{"".join(rows)}
+</table></div>
+
+<h2 id="grafiki">Grafiki</h2>
+{figures}
+
+<h2 id="parbaude">Savi teikumi</h2>
+<p>Tas pats, ko dara interaktīvā pārbaude (<code>python sentiment.py --dialogs</code>). Pēdējie divi teikumi
+ir grūti: sarkasmu modelis neatpazīst, bet pretstatu „expected to hate it, but…” tas novērtē pareizi.</p>
+<div class="box"><table>
+<tr><th>Teikums</th><th>Prognoze</th><th class="num">Pārliecība</th><th>Ietekmīgākās pazīmes</th></tr>
+{"".join(demo)}
+</table></div>
+
+<h2 id="kludas">Pārliecinātākās kļūdas</h2>
+<p>Testa atsauksmes, kurās modelis kļūdījās ar vislielāko pārliecību. Zem virsraksta ir pazīmes, kas
+visvairāk ietekmēja lēmumu (tf-idf vērtība × svars).</p>
+{"".join(error_cards)}
+
+<h2 id="rentgens">Teksta rentgens</h2>
+<p class="legend">Katrs vārds iekrāsots pēc tā svara modelī:
+<span style="background:rgba(46,158,79,.75)">zaļš</span> norāda uz pozitīvu,
+<span style="background:rgba(209,69,59,.75)">sarkans</span> uz negatīvu. Jo spilgtāks, jo lielāks svars
+(uzved peli, lai redzētu skaitli). Iekrāsoti atsevišķi vārdi, bet modelis ņem vērā arī divu vārdu frāzes,
+piem., <i>not good</i>. Augstāk esošās kļūdas ir iekrāsotas tāpat.</p>
+{"".join(correct_cards)}
+
+</main></body></html>"""
+    path = os.path.join(REPORT_DIR, "rentgens.html")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(page)
-    print("  saglabāts atskaite/rentgens.html")
+    print("  saglabāts atskaite/rentgens.html — visa atskaite vienā failā")
 
 
 def write_results(results):
@@ -419,8 +558,8 @@ def train_and_report():
     plot_confidence(test_y, proba)
     plot_roc_pr(test_y, proba)
     plot_length(test_raw, test_y, proba)
-    write_xray(model, test_raw, test_y, proba, errors)
     write_results(results)
+    write_report(model, test_raw, test_y, proba, errors, results, best_c)
     return model
 
 
