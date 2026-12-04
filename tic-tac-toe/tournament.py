@@ -758,8 +758,7 @@ class TournamentGUI:
 
 
 if __name__ == "__main__":
-    if "--cli" in sys.a
-    rgv:
+    if "--cli" in sys.argv:
         run_tournament_cli()
     else:
         root = tk.Tk()

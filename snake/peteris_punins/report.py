@@ -31,6 +31,7 @@ from train import (BASE_MAPS, BEST, MAP_LABELS, OWN_MAP, Config, QLearner, Snake
 REPORT = HERE / "report"
 ALL_MAPS = BASE_MAPS + (OWN_MAP,)
 DEATH_SEEDS = range(3000, 3100)
+DEV_SEEDS = range(2000, 2020)   # eksperimentu salīdzināšanai: ne treniņa, ne turnīra sēklas
 GIF_SEED = 7000
 GIF_MAP = "karte_3"
 SNAPSHOTS = (10, 100, 1000)
@@ -58,10 +59,12 @@ EXPERIMENTS = [
     Config("E7 + cits atalgojums", "blocked", BASE_MAPS, 3000, shaping=True,
            note="E6 + treniņā ±0,1 par tuvošanos/attālināšanos no ābola"),
     Config("E8 Ilgāks treniņš bez E6", "full", BASE_MAPS, 6000, alpha_end=0.01, checkpoint=250,
-           note="E5 pazīmes ar E10 treniņu: vai uzlabojums nāk tikai no treniņa?"),
+           note="E5 pazīmes ar E11 treniņu: vai uzlabojums nāk tikai no treniņa?"),
     Config("E9 γ = 0,95", "blocked", BASE_MAPS, 6000, gamma=0.95, alpha_end=0.01, checkpoint=250,
-           note="kā E10, bet tālredzīgāka čūska"),
-    replace(BEST, name="E10 Labākais",
+           note="kā E11, bet tālredzīgāka čūska"),
+    Config("E10 Bez strupceļiem", "no_dead_end", BASE_MAPS, 6000, alpha_end=0.01, checkpoint=250,
+           note="E11 bez 3 strupceļa bitiem: cik tie dod?"),
+    replace(BEST, name="E11 Labākais",
             note="E6 + α 0,1→0,01, 6000 spēles, labākā kontrolpunkta tabula"),
 ]
 BASE_NAME, BEST_NAME = EXPERIMENTS[0].name, EXPERIMENTS[-1].name
@@ -91,6 +94,7 @@ def run_experiment(cfg, snapshots=(), with_deaths=False):
         "checkpoints": learner.checkpoints,
         "states": len(learner.q),
         "seconds": seconds,
+        "dev": {m: [r["score"] for r in evaluate(learner.act, m, DEV_SEEDS)] for m in ALL_MAPS},
         "eval": {m: [r["score"] for r in evaluate(learner.act, m)] for m in ALL_MAPS},
         "deaths": deaths_of(learner.act) if with_deaths else None,
         "snaps": snaps,
@@ -328,16 +332,16 @@ def build_html(results, rnd_eval, rnd_deaths, untrained_eval, gif_info):
         c = r["cfg"]
         exp_rows.append([html.escape(c.name), f'<span class="l">{html.escape(c.note)}</span>', c.features,
                          len(c.maps), c.episodes, r["states"]]
-                        + [f(mean(r["eval"][m])) for m in ALL_MAPS] + [f(m3(r["eval"]))])
+                        + [f(mean(r["dev"][m])) for m in ALL_MAPS] + [f(m3(r["dev"]))])
     exp_table = table_html(["Eksperiments", "Kas mainīts", "Pazīmes", "Kartes", "Spēles", "Stāvokļi",
                             "karte_1", "karte_2", "karte_3", "sava", "Vid. 3 kartēs"],
                            exp_rows, best_row=len(results) - 1)
 
     cmp_rows = [["Nejaušais"] + [f(mean(rnd_eval[m])) for m in ALL_MAPS] + [f(m3(rnd_eval))],
-                ["Neapmācīta Q tabula (E10 pazīmes, 0 spēļu)"] + [f(mean(untrained_eval[m])) for m in ALL_MAPS]
+                ["Neapmācīta Q tabula (E11 pazīmes, 0 spēļu)"] + [f(mean(untrained_eval[m])) for m in ALL_MAPS]
                 + [f(m3(untrained_eval))],
                 ["Bāze (E1)"] + [f(mean(base["eval"][m])) for m in ALL_MAPS] + [f(m3(base["eval"]))],
-                ["Labākais (E10)"] + [f(mean(best["eval"][m])) for m in ALL_MAPS] + [f(m3(best["eval"]))]]
+                ["Labākais (E11)"] + [f(mean(best["eval"][m])) for m in ALL_MAPS] + [f(m3(best["eval"]))]]
     cmp_table = table_html(["Aģents", "karte_1", "karte_2", "karte_3", "sava (netrenēta)", "Vid. 3 kartēs"],
                            cmp_rows, best_row=3)
 
@@ -349,7 +353,7 @@ def build_html(results, rnd_eval, rnd_deaths, untrained_eval, gif_info):
     drop2 = 100 * (1 - mean(base["eval"]["karte_2"]) / max(0.01, mean(base["eval"]["karte_1"])))
     drop3 = 100 * (1 - mean(base["eval"]["karte_3"]) / max(0.01, mean(base["eval"]["karte_1"])))
     by_e = {r["cfg"].name.split()[0]: r for r in results}
-    e = lambda key: f(m3(by_e[key]["eval"]))  # noqa: E731
+    e = lambda key: f(m3(by_e[key]["dev"]))  # noqa: E731
     own_loop = share(best["deaths"], OWN_MAP, "riņķošana")
     best_ck = max(best["checkpoints"], key=lambda x: x[1])[0] if best["checkpoints"] else BEST.episodes
     g = [res for _, _, res in gif_info]
@@ -370,7 +374,8 @@ def build_html(results, rnd_eval, rnd_deaths, untrained_eval, gif_info):
 atalgojuma (+10 ābols, −10 nāve, −0,01 solis). Neapmācīta tabula apēd {f(m3(untrained_eval))} ābolu, nejaušais
 aģents {f(m3(rnd_eval))}, bāzes Q tabula {f(m3(base["eval"]))}, labākais aģents
 <b>{f(m3(best["eval"]))}</b> ābolu vidēji trijās turnīra kartēs (<a href="#f3">3. attēls</a>). Kartē, kurā tas
-nekad netrenējās, labākais apēd {f(mean(best["eval"][OWN_MAP]))} ābolu.</p>
+nekad netrenējās, labākais apēd {f(mean(best["eval"][OWN_MAP]))} ābolu. Kā čūska no nejaušas kļūst mērķtiecīga,
+redzams <a href="#f2">2. attēlā</a>.</p>
 
 <h2>Kā čūska mācās</h2>
 <ol>
@@ -381,30 +386,31 @@ aizšķērsots. Pazīmes tikai apraksta situāciju: tās nesaka, kur iet.</li>
 <li><b>Izvēle:</b> ar varbūtību ε nejauši, citādi gājiens ar lielāko Q(s, a).</li>
 <li><b>Atjaunošana</b> pēc katra soļa: Q(s,a) ← Q(s,a) + α·(r + γ·max Q(s′,a′) − Q(s,a)).</li>
 <li>Turnīrā (<code>agent.py</code>) ε = 0 un tabula vairs nemainās. Treniņa spēlēm lieto sēklas no 1000,
-kontrolpunktu pārbaudei 500–509, turnīra sēklas 42–61 tikai vērtēšanai.</li>
+kontrolpunktu pārbaudei 500–509, eksperimentu salīdzināšanai 2000–2019, turnīra sēklas 42–61 tikai galīgajai
+vērtēšanai (3. attēls).</li>
 </ol>
 
 <h2>Eksperimenti</h2>
-<p>Katrs eksperiments maina vienu lietu pret iepriekšējo. Rezultāts ir vidēji apēstie āboli 20 turnīra spēlēs
-katrā kartē (ε = 0). Kolonna “sava” ir pārnese uz karti, kurā netrenēja neviens aģents.</p>
+<p>Katrs eksperiments maina vienu lietu pret iepriekšējo. Rezultāts ir vidēji apēstie āboli 20 izstrādes spēlēs
+katrā kartē (sēklas 2000–2019, ε = 0): tās nav ne treniņa, ne turnīra spēles, tāpēc labākā iestatījuma izvēle
+neizmanto turnīru. Kolonna “sava” ir pārnese uz karti, kurā netrenēja neviens aģents. Kā katrs eksperiments mācījās,
+redzams <a href="#f1">1. attēlā</a>.</p>
 {exp_table}
 
 <h2>1. Mācīšanās līknes</h2>
-<figure><img src="learning_curves.png" alt="Mācīšanās līknes katram eksperimentam">
+<figure id="f1"><img src="learning_curves.png" alt="Mācīšanās līknes katram eksperimentam">
 <figcaption><b>1. attēls. Āboli katrā treniņa spēlē un slīdošais vidējais.</b> Sākumā čūska spēlē nejauši
 (ε ≈ 1), un līkne sāk celties tikai, kad ε samazinās. E1 ar nemainīgu ε = 0,1 mācās ātri, bet apstājas zemu;
-pazīmes ar vairāk informācijas (E4–E10) mācās lēnāk, jo stāvokļu ir vairāk, bet sasniedz vairāk.</figcaption></figure>
-<p>E10 kontrolpunkti (spēle: vidēji āboli uz validācijas sēklām 500–509, ε = 0): {ck}. Čūska turpina uzlaboties
+pazīmes ar vairāk informācijas (E4–E11) mācās lēnāk, jo stāvokļu ir vairāk, bet sasniedz vairāk.</figcaption></figure>
+<p>E11 kontrolpunkti (spēle: vidēji āboli uz validācijas sēklām 500–509, ε = 0): {ck}. Čūska turpina uzlaboties
 vēl ilgi pēc tam, kad ε jau ir minimāls. Saglabā labākā kontrolpunkta tabulu (šoreiz pēc {best_ck} spēlēm), nevis
 pēdējo, jo starp kontrolpunktiem rezultāts var arī kristies.</p>
 
 <h2>2. Pirms un pēc</h2>
-<div class="gifs">{gifs}</div>
-<p><b>2. attēls. Viena un tā pati spēle kartē {GIF_MAP} (sēkla {GIF_SEED}) ar E10 tabulu pēc 10, 100, 1000 spēlēm
-un treniņa beigās (ε = 0).</b> Pēc 10 un 100 spēlēm tabula ir gandrīz tukša (ε treniņā vēl ≈ 1, gājieni nejauši),
-un čūska pēc {g[0]["steps"]} un {g[1]["steps"]} soļiem ietriecas sienā. Pēc 1000 spēlēm tā jau izvairās no sienām
-un apēd {g[2]["score"]} ābolus, bet beigās iestrēgst ({g[2]["death"]}). Treniņa beigās tā apēd {g[3]["score"]}
-ābolus un apiet sienas.</p>
+<div class="gifs" id="f2">{gifs}</div>
+<p><b>2. attēls. Viena un tā pati spēle kartē {GIF_MAP} (sēkla {GIF_SEED}) ar E11 tabulu pēc 10, 100, 1000 spēlēm
+un treniņa beigās (ε = 0).</b> Pēc 10 un 100 spēlēm tabula vēl ir gandrīz tukša un čūska ietriecas sienā, pēc
+1000 spēlēm tā apēd {g[2]["score"]} ābolus, bet treniņa beigās {g[3]["score"]} un apiet sienas.</p>
 
 <h2>3. Salīdzinājums</h2>
 <figure id="f3"><img src="comparison.png" alt="Nejaušais, bāzes un labākais aģents visās kartēs">
@@ -414,31 +420,34 @@ Labākais aģents sienu kartēs zaudē daudz mazāk un spēj arī netrenētajā 
 {cmp_table}
 
 <h2>4. Nāves iemesli</h2>
-<figure><img src="deaths.png" alt="Nāves iemesli katrai kartei">
+<figure id="f4"><img src="deaths.png" alt="Nāves iemesli katrai kartei">
 <figcaption><b>4. attēls. Kāpēc spēle beidzās (100 spēles katrā kartē, sēklas 3000–3099).</b> Bāzes aģents
 kartēs ar sienām vidēji {base_loop:.0f}% spēļu nomirst no riņķošanas (bada): ābols ir aiz sienas, un tas
 iestrēgst cilpā. Labākais aģents trijās kartēs {best_body:.0f}% gadījumu ietriecas pats sevī, tātad tas nomirst,
 kad jau ir garš.</figcaption></figure>
 
 <h2>5. Siltumkarte</h2>
-<figure><img src="heatmap.png" alt="Siltumkarte: kur čūska iet bojā">
+<figure id="f5"><img src="heatmap.png" alt="Siltumkarte: kur čūska iet bojā">
 <figcaption><b>5. attēls. Kur čūskas galva bija nāves brīdī.</b> Bāzes aģentam nāves sakrājas pie iekšējām sienām un
 stūros, kur tas riņķo vai ietriecas. Labākajam nāves vietas ir izkliedētas pa visu laukumu, jo tas parasti nomirst
 no sava ķermeņa.</figcaption></figure>
 
 <h2>Secinājumi</h2>
 <ul>
-<li><b>Kāpēc bāze krītas sienu kartēs</b> (<a href="#f3">3.</a> un 4. attēls): <code>basic_features</code> redz tikai
+<li><b>Kāpēc bāze krītas sienu kartēs</b> (<a href="#f3">3.</a>, <a href="#f4">4.</a> un <a href="#f5">5.</a>
+attēls): <code>basic_features</code> redz tikai
 1 šūnu uz priekšu un ābola pusi. Stāvoklis “ābols pa labi” izskatās vienādi, vai starp čūsku un ābolu ir siena vai ne,
 tāpēc tabula abos gadījumos iesaka vienu un to pašu: iet uz ābolu. Aiz sienas tas noved cilpā un bada nāvē.
 Turklāt pazīmēs ir absolūtais virziens, tāpēc kartē karte_1 iemācītais bieži neder citā vietā.</li>
-<li><b>Kas palīdzēja</b> (vidēji 3 kartēs): ε samazināšana (E1 {e("E1")} → E2 {e("E2")}) dod vairāk izpētes;
-relatīvās pazīmes (E3 {e("E3")}) pārnes zināšanas starp virzieniem un uz sienu kartēm; attālums un strupceļi
+<li><b>Kas palīdzēja</b> (vidēji 3 kartēs, izstrādes sēklas): relatīvās pazīmes (E3 {e("E3")} pret
+E2 {e("E2")}) pārnes zināšanas starp virzieniem un uz sienu kartēm; attālums un strupceļi
 (E4 {e("E4")}) samazina pašiesprostošanos; treniņš visās kartēs (E5 {e("E5")}) dod pieredzi ar sienām.
 “Aizšķērsots ābols” ar 3000 spēlēm (E6 {e("E6")}) vēl nepalīdz, jo stāvokļu ir ~2× vairāk un tie nav iemācīti.
 Ar ilgāku treniņu un α samazināšanu tā dod lielāko lēcienu: tas pats treniņš bez šīs pazīmes (E8 {e("E8")}) pret
-ar to (E10 {e("E10")}).</li>
-<li><b>Kas nepalīdzēja</b>: papildu atalgojums par tuvošanos ābolam (E7 {e("E7")}) nedeva uzlabojumu; tas
+ar to (E11 {e("E11")}). Strupceļa biti ir tikpat svarīgi: tas pats treniņš bez tiem (E10 {e("E10")})
+dod apmēram uz pusi mazāk.</li>
+<li><b>Kas nepalīdzēja</b>: ε samazināšana ar bāzes pazīmēm (E1 {e("E1")} → E2 {e("E2")}): stāvokļu
+ir tikai ~250, un ar ε = 0,1 izpētes jau pietiek. Papildu atalgojums par tuvošanos ābolam (E7 {e("E7")}) nedeva uzlabojumu; tas
 mudina iet uz ābolu arī tad, kad tas ir aiz sienas un jāiet apkārt. γ = 0,95 (E9 {e("E9")}) bija sliktāk nekā
 γ = 0,9.</li>
 <li><b>Pārnese</b>: netrenētajā kartē (cits izmērs 20×14 un garas horizontālas sienas) labākais aģents apēd
@@ -469,16 +478,16 @@ def main():
         untrained_eval = {m: [r["score"] for r in evaluate(untrained.act, m)] for m in ALL_MAPS}
         results = [fu.result() for fu in futures]
     for r in results:
-        print(f"  {r['cfg'].name:<26} {r['seconds']:5.0f} s  "
-              + "  ".join(f"{MAP_LABELS[m]}={mean(r['eval'][m]):5.1f}" for m in ALL_MAPS))
+        print(f"  {r['cfg'].name:<26} {r['seconds']:5.0f} s  izstrādes sēklas: "
+              + "  ".join(f"{MAP_LABELS[m]}={mean(r['dev'][m]):5.1f}" for m in ALL_MAPS))
 
     by = {r["cfg"].name: r for r in results}
     base, best = by[BASE_NAME], by[BEST_NAME]
     print("Attēli...")
     fig_learning_curves(results, REPORT / "learning_curves.png")
-    fig_comparison([("Nejaušais", rnd_eval), ("Bāze (E1)", base["eval"]), ("Labākais (E10)", best["eval"])],
+    fig_comparison([("Nejaušais", rnd_eval), ("Bāze (E1)", base["eval"]), ("Labākais (E11)", best["eval"])],
                    REPORT / "comparison.png")
-    death_agents = [("Nejaušais", rnd_deaths), ("Bāze (E1)", base["deaths"]), ("Labākais (E10)", best["deaths"])]
+    death_agents = [("Nejaušais", rnd_deaths), ("Bāze (E1)", base["deaths"]), ("Labākais (E11)", best["deaths"])]
     fig_deaths(death_agents, REPORT / "deaths.png")
     fig_heatmaps(death_agents[1:], REPORT / "heatmap.png")
     gif_info = []
@@ -494,7 +503,8 @@ def main():
         "untrained": {m: mean(v) for m, v in untrained_eval.items()},
         "experiments": [{**{k: v for k, v in asdict(r["cfg"]).items()}, "states": r["states"],
                          "seconds": round(r["seconds"], 1),
-                         "eval": {m: mean(v) for m, v in r["eval"].items()},
+                         "eval_tournament": {m: mean(v) for m, v in r["eval"].items()},
+                         "eval_dev": {m: mean(v) for m, v in r["dev"].items()},
                          "deaths": ({m: dict(Counter(d[0] for d in r["deaths"][m])) for m in ALL_MAPS}
                                     if r["deaths"] else None)}
                         for r in results],
