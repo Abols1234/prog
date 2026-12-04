@@ -1,6 +1,6 @@
 # Ceļa zīmju atpazīšana (GTSRB) — Valters K
 
-Uzdevums: [signs/RULES.md](../../signs/RULES.md).
+Uzdevums: [signs/RULES.md](../RULES.md).
 
 **Testa kopā (12 630 attēli): Accuracy 99.05 %, macro F1 98.89 %** (mērķis ≥ 95 %).
 CNN no nulles (PyTorch), 3 Conv2D slāņi, 48×48 attēli.
@@ -11,7 +11,7 @@ CNN no nulles (PyTorch), 3 Conv2D slāņi, 48×48 attēli.
 
 ```bash
 pip install pandas pillow matplotlib scikit-learn torch torchvision
-cd "Valters K/signs"
+cd "signs/Valters K"
 python live.py       # A. grafiskā vide: logs ar treniņu tiešraidē (~1–2 min)
 python train.py      # B. visi eksperimenti (~20 min ar GPU), saglabā svarus un līknes
 python evaluate.py   # B. gala vērtējums testa kopā + report/report.html

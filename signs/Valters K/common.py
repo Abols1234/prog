@@ -14,7 +14,7 @@ import torch.nn.functional as F
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-SIGNS_DIR = HERE.parents[1] / "signs"          # repozitorija mape signs/ ar load_data.py
+SIGNS_DIR = HERE.parent                      # uzdevuma mape signs/ ar load_data.py
 sys.path.insert(0, str(SIGNS_DIR))
 from load_data import (CLASS_NAMES, DATA_DIR, NUM_CLASSES,  # noqa: E402,F401
                        get_gtsrb_data, split_train_val)
