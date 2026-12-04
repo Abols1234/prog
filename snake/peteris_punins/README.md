@@ -15,7 +15,7 @@ Turnīrs (`python tournament.py`, 20 spēles katrā kartē, sēklas 42–61):
 | Nejaušais | 0,0 | 0,1 | 0,0 | 0,0 |
 | Neapmācīta Q tabula (tās pašas pazīmes, 0 spēļu) | 0,15 | 0,15 | 0,15 | 0,15 |
 | Bāze: `basic_features`, karte_1 (E1) | 19,9 | 7,5 | 1,7 | 9,7 |
-| **Labākais (E10)** | **51,8** | **49,5** | **42,5** | **47,9** |
+| **Labākais (E11)** | **51,8** | **49,5** | **42,5** | **47,9** |
 
 Pārnese uz savu karti `karte.txt` (20×14, nav trenēta): bāze 3,6 → labākais **24,4** ābolu.
 
@@ -27,6 +27,7 @@ Pārnese uz savu karti `karte.txt` (20×14, nav trenēta): bāze 3,6 → labāka
 | `train.py` | Q-learning kodols un pilnais treniņš (~45 s), saglabā `q_table.json` |
 | `live.py` | Animēta mācīšanās (tkinter): laukums, līkne, ε, labākais, ātrums, kartes izvēle |
 | `report.py` | Visi eksperimenti (paralēli, ~1,5 min) un `report/report.html` ar attēliem |
+| `play.py` | Papildus: spēlē pats ar bultiņām (B: ļauj spēlēt botam) |
 | `karte.txt` | Sava karte pārnesei |
 | `q_table.json` | Iemācītā tabula (1259 stāvokļi × 3 gājieni) |
 
@@ -52,41 +53,48 @@ izmanto tikai standarta bibliotēku.
 3. **Atjaunošana:** `Q(s,a) ← Q(s,a) + α·(r + γ·max Q(s',a') − Q(s,a))`, spēles beigās bez `γ·max` locekļa.
 4. **Labākā iestatījumi:** α 0,1 → 0,01, γ = 0,9, ε 1 → 0,01 pirmajās 60% spēļu, 6000 spēles pa kārtai trijās
    kartēs. Ik pēc 250 spēlēm tabulu pārbauda uz validācijas sēklām 500–509 un patur labāko (agrā apstāšanās).
-5. **Sēklas:** visur `seed=42` (aģenta nejaušība). Treniņa spēles: env sēklas no 1000, validācija: 500–509.
-   Turnīra sēklas 42–61 tikai vērtēšanai.
+5. **Sēklas:** visur `seed=42` (aģenta nejaušība). Treniņa spēles: env sēklas no 1000, kontrolpunkti: 500–509,
+   eksperimentu salīdzināšana: 2000–2019, nāves iemesli un siltumkarte: 3000–3099. Turnīra sēklas 42–61 tikai
+   galīgajai vērtēšanai.
 
 ## Eksperimenti
 
-Vidēji āboli 20 turnīra spēlēs katrā kartē (ε = 0). "Sava" ir pārnese, tur netrenēja neviens.
+Vidēji āboli 20 **izstrādes spēlēs** katrā kartē (sēklas 2000–2019, ε = 0). Tās nav ne treniņa, ne turnīra spēles,
+tāpēc labākā iestatījuma izvēle neizmanto turnīru. "Sava" ir pārnese: tur netrenēja neviens aģents.
 
 | # | Kas mainīts | Pazīmes | Kartes | Spēles | Stāvokļi | karte_1 | karte_2 | karte_3 | sava | Vid. 3 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| E1 | Bāze: `basic_features`, karte_1, ε = 0,1 | basic | 1 | 2000 | 252 | 19,9 | 7,5 | 1,7 | 3,6 | 9,7 |
-| E2 | ε 1 → 0,01 | basic | 1 | 2000 | 254 | 20,4 | 5,8 | 5,5 | 3,2 | 10,6 |
-| E3 | Briesmas + ābola puse pret skatu | relative | 1 | 2000 | 64 | 25,1 | 20,9 | 7,4 | 2,0 | 17,8 |
-| E4 | Attālums līdz šķērslim + strupceļi | full | 1 | 2000 | 683 | 44,6 | 22,9 | 4,0 | 4,2 | 23,9 |
-| E5 | Treniņš 3 kartēs | full | 3 | 3000 | 700 | 42,4 | 44,0 | 14,4 | 21,2 | 33,6 |
-| E6 | + "aizšķērsots ābols" | blocked | 3 | 3000 | 1128 | 40,8 | 34,9 | 18,9 | 5,8 | 31,5 |
-| E7 | + cits atalgojums treniņā (±0,1 par tuvošanos ābolam) | blocked | 3 | 3000 | 1096 | 37,1 | 34,4 | 14,9 | 12,3 | 28,8 |
-| E8 | E10 treniņš bez "aizšķērsots ābols" | full | 3 | 6000 | 554 | 35,2 | 24,4 | 18,9 | 6,4 | 26,2 |
-| E9 | E10 ar γ = 0,95 | blocked | 3 | 6000 | 1074 | 42,9 | 39,6 | 30,9 | 18,4 | 37,8 |
-| **E10** | **E6 + α 0,1 → 0,01, 6000 spēles, kontrolpunkti** | blocked | 3 | 6000 | 1259 | **51,8** | **49,5** | **42,5** | **24,4** | **47,9** |
+| E1 | Bāze: `basic_features`, karte_1, ε = 0,1 | basic | 1 | 2000 | 252 | 24,4 | 8,0 | 4,1 | 2,2 | 12,2 |
+| E2 | ε 1 → 0,01 | basic | 1 | 2000 | 254 | 20,0 | 6,8 | 4,0 | 3,5 | 10,3 |
+| E3 | Briesmas + ābola puse pret skatu | relative | 1 | 2000 | 64 | 27,8 | 19,1 | 9,9 | 1,1 | 18,9 |
+| E4 | Attālums līdz šķērslim + strupceļi | full | 1 | 2000 | 683 | 42,5 | 11,1 | 8,3 | 1,4 | 20,6 |
+| E5 | Treniņš 3 kartēs | full | 3 | 3000 | 700 | 49,1 | 37,9 | 11,2 | 11,1 | 32,7 |
+| E6 | + "aizšķērsots ābols" | blocked | 3 | 3000 | 1128 | 41,8 | 36,0 | 22,0 | 7,7 | 33,3 |
+| E7 | + cits atalgojums treniņā (±0,1 par tuvošanos ābolam) | blocked | 3 | 3000 | 1096 | 41,6 | 36,0 | 15,1 | 9,9 | 30,9 |
+| E8 | E11 treniņš bez "aizšķērsots ābols" | full | 3 | 6000 | 554 | 34,6 | 24,7 | 13,6 | 5,7 | 24,3 |
+| E9 | E11 ar γ = 0,95 | blocked | 3 | 6000 | 1074 | 40,9 | 41,7 | 33,7 | 16,2 | 38,8 |
+| E10 | E11 bez strupceļa bitiem | no_dead_end | 3 | 6000 | 363 | 27,6 | 29,0 | 13,1 | 4,6 | 23,2 |
+| **E11** | **E6 + α 0,1 → 0,01, 6000 spēles, kontrolpunkti** | blocked | 3 | 6000 | 1259 | **48,5** | **49,7** | **39,5** | **19,2** | **45,9** |
+
+Turnīra sēklās (42–61) E11 dod 51,8 / 49,5 / 42,5, savā kartē 24,4: tuvu izstrādes sēklu rezultātam, tātad izvēle
+nav pielāgota turnīra spēlēm.
 
 ## Secinājumi
 
-- **Kāpēc bāze krītas sienu kartēs** (karte_1 19,9 → karte_2 7,5 → karte_3 1,7). `basic_features` redz tikai
-  1 šūnu uz priekšu un ābola pusi, tāpēc stāvoklis "ābols pa labi" izskatās vienādi, vai pa vidu ir siena vai ne.
-  Tabula abos gadījumos iesaka iet uz ābolu, un aiz sienas tas noved cilpā: kartē karte_2 70% un kartē karte_3
+- **Kāpēc bāze krītas sienu kartēs** (turnīrā karte_1 19,9 → karte_2 7,5 → karte_3 1,7). `basic_features` redz
+  tikai 1 šūnu uz priekšu un ābola pusi, tāpēc stāvoklis "ābols pa labi" izskatās vienādi, vai pa vidu ir siena vai
+  ne. Tabula abos gadījumos iesaka iet uz ābolu, un aiz sienas tas noved cilpā: kartē karte_2 70% un kartē karte_3
   86% spēļu bāze nomirst no riņķošanas (atskaites 4. attēls). Pazīmēs ir arī absolūtais virziens, tāpēc vienā
   kartes vietā iemācītais neder citā.
-- **Kas palīdzēja:** relatīvās pazīmes (E3), attālums un strupceļi (E4), treniņš visās kartēs (E5). Pazīmei
-  "aizšķērsots ābols" vajag ilgāku treniņu: pie 3000 spēlēm (E6) tā vēl nepalīdz, bet ar to pašu ilgo treniņu bez
-  tās (E8) ir 26,2, ar to (E10) 47,9.
-- **Kas nepalīdzēja:** papildu atalgojums par tuvošanos ābolam (E7) un γ = 0,95 (E9).
+- **Kas palīdzēja:** relatīvās pazīmes (E2 10,3 → E3 18,9), attālums un strupceļi (E4), treniņš visās kartēs
+  (E5 32,7). Pazīmei "aizšķērsots ābols" vajag ilgāku treniņu: pie 3000 spēlēm (E6) tā gandrīz neko nemaina, bet
+  ar ilgo treniņu bez tās (E8) ir 24,3, ar to (E11) 45,9. Strupceļa biti ir tikpat svarīgi: bez tiem (E10) 23,2.
+- **Kas nepalīdzēja:** ε samazināšana ar bāzes pazīmēm (E1 12,2 → E2 10,3), jo stāvokļu ir tikai ~250 un ar
+  ε = 0,1 izpētes pietiek. Arī papildu atalgojums par tuvošanos ābolam (E7) un γ = 0,95 (E9).
 - **Labākais aģents** visvairāk nomirst no sava ķermeņa (72–90% spēļu), tātad tad, kad jau ir garš. Riņķošana
   turnīra kartēs gandrīz pazūd (1–2%).
-- **Pārnese:** savā kartē 24,4 ābolu, jo pazīmes ir relatīvas pret čūsku un nav atkarīgas no kartes izmēra. Tur
-  70% spēļu beidzas ar riņķošanu ap garajām sienām: tādas situācijas treniņā bija retas.
+- **Pārnese:** savā kartē 24,4 ābolu (bāze 3,6), jo pazīmes ir relatīvas pret čūsku un nav atkarīgas no kartes
+  izmēra. Tur 70% spēļu beidzas ar riņķošanu ap garajām sienām: tādas situācijas treniņā bija retas.
 
 ## Atbildes aizstāvēšanai
 

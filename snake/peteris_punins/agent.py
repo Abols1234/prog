@@ -138,12 +138,18 @@ def features_blocked(view):
     return obstacle_distance(view) + dead_end(view) + food_relative(view) + food_blocked(view)
 
 
+def features_no_dead_end(view):
+    """Kā blocked, bet bez strupceļa bitiem (eksperimentam: cik tie dod)."""
+    return obstacle_distance(view) + food_relative(view) + food_blocked(view)
+
+
 FEATURE_SETS = {
     "basic": features_basic,
     "relative": features_relative,
     "distance": features_distance,
     "full": features_full,
     "blocked": features_blocked,
+    "no_dead_end": features_no_dead_end,
 }
 
 
