@@ -2,7 +2,7 @@
 
 ## Iesniegtie darbi
 
-Atjaunots 2026-12-04 14:15. **X** — darba faili ir repozitorijā, **–** — nav iesniegts,
+Atjaunots 2026-12-04 14:25. **X** — darba faili ir repozitorijā, **–** — nav iesniegts,
 tukšs lauks — darbs vēl nav uzdots.
 Tabula rāda tikai to, vai darbs ir iesniegts, nevis tā vērtējumu.
 Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pie šī darba (cits projekts vai cits uzdevums).
@@ -15,19 +15,19 @@ Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pi
 | [Nikita Kotovs](https://github.com/Barmennk) | – | X | X | X | – | – |  |
 | [Ervīns Zalva](https://github.com/erviins64) | – | – | X | X | – | – |  |
 | [Kristers Kalniņš](https://github.com/kristersk25) | X | X | X | X | X | X | X |
-| [Gundars Vaivads](https://github.com/Guncha361) | – | X | X ² | X | X | – |  |
+| [Gundars Vaivads](https://github.com/Guncha361) | – | X | X | X | X | – |  |
 | [Enrijs](https://github.com/EnrijsS) | X | X | – | – | – | – |  |
 | [Emīls Aivars](https://github.com/emilsaivars-web) | – | – | – | – | – | – |  |
 | [Sabīne](https://github.com/sabinjev) | – | X | X | X | – | – |  |
 | [Valters Kudiņš](https://github.com/vafuks) | – | X | – | – | X | X |  |
-| [Darja Lipatova](https://github.com/DarjaLipatova) | X | X | – | – | – | – |  |
+| [Darja Lipatova](https://github.com/DarjaLipatova) | X | X | X ² | – | – | – |  |
 | [Arturs](https://github.com/Abols1234) | X | X | X | X | X | – | X |
 | [Daniels](https://github.com/danielsdambis22) | X | X | X | X | X | – |  |
 | [Eduards Smilga](https://github.com/smilgaeduards10-dot) | X | X | X | X | – | – |  |
 
 ¹ Liekie faili mapē `maze/Peteris/`: `pirmais.py` un `Untitled-1.py` (citi uzdevumi).
 
-² Bots ir failā `Gundars.py`, tāpēc turnīrs to neatrod. Jāpārsauc par `bot.py`.
+² Bots ir fails `tic-tac-toe/darja_ļipatova` bez paplašinājuma, tāpēc turnīrs to neatrod. Jāpārvieto uz `tic-tac-toe/darja_lipatova/bot.py`.
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
 
