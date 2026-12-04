@@ -1,6 +1,6 @@
 """Konveja Game of Life Py5 grafiskajā vidē.
 
-Palaišana: python 6.py
+Palaišana: gameoflife_Enrijs.py
 Vadība: Space — pauze/palaist, N — nākamā paaudze, R — nejaušs lauks,
 C — notīrīt, 1–6 — izvēlēties sākuma figūru. Uz režģa klikšķini vai velc peli.
 """
