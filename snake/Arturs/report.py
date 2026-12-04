@@ -29,6 +29,8 @@ OUT = HERE / "report"
 ALL_MAPS = MAPS + [OWN_MAP]
 DEATH_SEEDS = range(2000, 2200)          # nāves iemesliem un siltumkartei: 200 spēles katrā kartē
 SNAPSHOTS = (10, 100, 1000)
+GIF_MAP = "karte_2"
+SNAPSHOT_EXP = "E5"     # tie paši iestatījumi kā E7, bet 3000 spēles: pēc 1000 spēlēm ε jau ir 0,45
 CAUSES = ["siena", "ķermenis", "riņķošana", "limits", "uzvara"]
 CAUSE_COLORS = {"siena": "#6b7280", "ķermenis": "#d97706", "riņķošana": "#7c3aed",
                 "limits": "#94a3b8", "uzvara": "#16a34a"}
@@ -66,14 +68,16 @@ def deaths(agent):
 def run_experiment(name):
     cfg = config(name)
     t0 = time.perf_counter()
-    agent, scores, saved = train.train(cfg, snapshots=SNAPSHOTS if name == BEST else ())
+    agent, scores, saved = train.train(cfg, snapshots=SNAPSHOTS if name == SNAPSHOT_EXP else ())
     seconds = time.perf_counter() - t0
     res = {"name": name, "title": cfg.title, "scores": scores, "seconds": seconds,
            "states": len(agent.q), "eval": evaluate(agent, ALL_MAPS, EVAL_SEEDS)}
     if name in ("E1", BEST):
         res["deaths"] = deaths(agent)
+    if name == SNAPSHOT_EXP:
+        res["snapshots"] = saved
     if name == BEST:
-        res["snapshots"] = {**saved, "final": agent.q}
+        res["final"] = agent.q
     return res
 
 
@@ -210,11 +214,15 @@ def make_gif(table, features, map_name, path, max_steps=900, every=1):
 
 
 # ================================================================ HTML
+def apples(n):
+    return f"{n} ābols" if n % 10 == 1 and n % 100 != 11 else f"{n} āboli"
+
+
 def fmt(x):
     return f"{x:.1f}".replace(".", ",")
 
 
-def write_html(results, rand, gif_scores, path):
+def write_html(results, rand, gif_scores, snap_avg, path):
     e1, best = results[0], results[-1]
     by = {r["name"]: r for r in results}
     avg3 = {r["name"]: sum(r["eval"][m] for m in MAPS) / 3 for r in results}
@@ -231,29 +239,37 @@ def write_html(results, rand, gif_scores, path):
     def share(r, m, cause):
         return r["deaths"][m]["causes"].get(cause, 0) / len(DEATH_SEEDS) * 100
 
-    e1_wall = sum(share(e1, m, "siena") for m in MAPS[1:]) / 2
-    best_body = sum(share(best, m, "ķermenis") for m in ALL_MAPS) / len(ALL_MAPS)
-    best_wall = sum(share(best, m, "siena") for m in ALL_MAPS) / len(ALL_MAPS)
+    e1_loop = sum(share(e1, m, "riņķošana") for m in MAPS[1:]) / 2
+    e1_body1 = share(e1, "karte_1", "ķermenis")
+    best_body = sum(share(best, m, "ķermenis") for m in MAPS) / len(MAPS)
+    best_loop = sum(share(best, m, "riņķošana") for m in MAPS) / len(MAPS)
+    best_loop_own = share(best, OWN_MAP, "riņķošana")
 
     figures = [
         ("learning_curves.png", "Mācīšanās līknes",
-         f"Visi aģenti sāk ar ~0 āboliem un uzlabojas, kamēr ε samazinās. Strupceļa biti (E4) un α samazināšana (E5) "
-         f"ceļ līkni augstāk nekā bāzei, bet atalgojums par tuvošanos ābolam (E6) to nolaiž. "
-         f"{best['name']} pēc 30 000 spēlēm sasniedz ~{fmt(np.nanmax(moving_avg(best['scores'], 500)))} ābolus spēlē treniņā."),
-        (None, "Pirms un pēc: čūska pēc 10, 100 un 1000 spēlēm un beigās (karte_3, sēkla 42)",
-         "Pēc 10 spēlēm čūska vēl gandrīz nejauša, pēc 100 tā jau iet uz ābolu, pēc 1000 tā izvairās no sienām, bet "
-         "garāka čūska vēl ieķeras pati sevī. Gala tabula spēlē daudz ilgāk."),
+         f"Visi aģenti sāk ar ~0 āboliem un strauji uzlabojas, kad ε nokrīt zem ~0,4. E1 trenējas tikai vieglākajā "
+         f"kartē_1, tāpēc sākumā tā līkne ir augstāk; no eksperimentiem 3 kartēs strupceļa biti un α samazināšana (E4, E5) "
+         f"ceļ līkni krietni augstāk nekā bāze (E2), bet atalgojums par tuvošanos ābolam (E6) to nolaiž. "
+         f"{best['name']} treniņā sasniedz ~{fmt(np.nanmax(moving_avg(best['scores'], 500)))} ābolus spēlē (ar ε = 0,01)."),
+        (None, f"Pirms un pēc: čūska pēc 10, 100 un 1000 spēlēm un gala tabula ({GIF_MAP}, sēkla 42)",
+         f"Pēc 10 un 100 spēlēm tabula vēl gandrīz tukša, un čūska drīz nomirst (vidēji {fmt(snap_avg[10])} un "
+         f"{fmt(snap_avg[100])} āboli). Pēc 1000 spēlēm tā jau iet uz ābolu (vidēji {fmt(snap_avg[1000])}), "
+         f"bet vēl bieži ieķeras pie sienas; gala tabula ({BEST}) sienu apiet un apēd vidēji {fmt(snap_avg['final'])}."),
         ("comparison.png", "Salīdzinājums visās kartēs",
          f"Nejaušais aģents gandrīz neko neapēd ({fmt(avg3_rand)}), bāze E1 ({fmt(avg3['E1'])}) labi spēlē tikai kartē, "
-         f"kurā trenēta, bet {best['name']} ({fmt(avg3[best['name']])}) spēlē labi arī kartēs ar sienām un savā kartē, "
-         f"kurā nav trenēts ({fmt(best['eval'][OWN_MAP])})."),
+         f"kurā trenēta, bet {best['name']} ({fmt(avg3[best['name']])}) spēlē labi arī kartēs ar sienām. Savā kartē, "
+         f"kurā tas nav trenēts, tas apēd {fmt(best['eval'][OWN_MAP])} — mazāk, bet daudz vairāk nekā bāze "
+         f"({fmt(e1['eval'][OWN_MAP])})."),
         ("deaths.png", "Nāves iemesli",
-         f"Bāze kartēs ar sienām lielākoties ietriecas sienā (vidēji {fmt(e1_wall)} % spēļu kartē_2 un kartē_3), jo tās "
-         f"pazīmes redz tikai 1 šūnu uz priekšu un nezina, ka ābols ir aiz sienas. {best['name']} sienā ietriecas reti "
-         f"({fmt(best_wall)} %), tā galvenais nāves iemesls ir paša ķermenis ({fmt(best_body)} %)."),
+         f"Bāze kartēs ar sienām lielākoties iet bojā no riņķošanas ({fmt(e1_loop)} % spēļu kartē_2 un kartē_3): "
+         f"kad ābols ir aiz sienas, tās 11 pazīmes katrā solī ir vienādas, un čūska griežas vienā vietā, līdz nomirst "
+         f"badā. Kartē_1 bāze mirst, ietriecoties sevī ({fmt(e1_body1)} %). {best['name']} trenētajās kartēs riņķo reti "
+         f"({fmt(best_loop)} %), tā galvenais nāves iemesls ir paša ķermenis ({fmt(best_body)} %); savā kartē tas "
+         f"vēl riņķo {fmt(best_loop_own)} % spēļu."),
         ("heatmap.png", "Siltumkarte: kur čūska iet bojā",
-         "Bāze mirst pie iekšējām sienām un to galos, kur tā mēģina iet taisni uz ābolu. Labākais aģents mirst izkliedēti "
-         "visā laukumā — tur, kur garā čūska ieslēdz pati sevi."),
+         "Bāzei kartēs ar sienām ir viens tumšs punkts tieši pie sienas: tur, kur ābols ir aiz sienas, čūska riņķo, "
+         "līdz nomirst badā. Labākais aģents mirst izkliedēti visā laukumā, kur garā čūska ieslēdz pati sevi; savā kartē — "
+         "biežāk ap iekšējām sienām."),
     ]
     sections, n = [], 0
     for img, title, text in figures:
@@ -263,7 +279,7 @@ def write_html(results, rand, gif_scores, path):
         else:
             media = "<div class='gifs'>" + "".join(
                 f"<figure><img src='snake_{k}.gif' alt='pēc {k}'><figcaption>"
-                f"{'pēc ' + str(k) + ' spēlēm' if k != 'final' else 'gala tabula'}: {gif_scores[k]} āboli"
+                f"{f'{SNAPSHOT_EXP} pēc {k} spēlēm' if k != 'final' else f'{BEST} gala tabula'}: {apples(gif_scores[k])} (20 spēlēs vidēji {fmt(snap_avg[k])})"
                 f"</figcaption></figure>" for k in (*SNAPSHOTS, "final")) + "</div>"
         sections.append(f"<section id='fig{n}'><h2>{n}. attēls. {html.escape(title)}</h2>{media}"
                         f"<p class='concl'>{html.escape(text)}</p></section>")
@@ -313,11 +329,16 @@ def main():
     fig_deaths(e1, best, OUT / "deaths.png")
     fig_heatmap(e1, best, OUT / "heatmap.png")
     feats = config(BEST).features
-    gif_scores = {}
+    gif_scores, snap_avg = {}, {}
+    snaps = next(r for r in results if r["name"] == SNAPSHOT_EXP)["snapshots"]
     for k in (*SNAPSHOTS, "final"):
-        gif_scores[k] = make_gif(best["snapshots"][k], feats, "karte_3", OUT / f"snake_{k}.gif",
+        table = best["final"] if k == "final" else snaps[k]
+        gif_scores[k] = make_gif(table, feats, GIF_MAP, OUT / f"snake_{k}.gif",
                                  every=1 if k != "final" else 2)
-    write_html(results, rand, gif_scores, OUT / "report.html")
+        agent = QAgent(feats)
+        agent.q = table
+        snap_avg[k] = evaluate(agent, [GIF_MAP], EVAL_SEEDS)[GIF_MAP]
+    write_html(results, rand, gif_scores, snap_avg, OUT / "report.html")
 
     summary = {"random": rand["eval"],
                "experiments": [{k: r[k] for k in ("name", "title", "eval", "states", "seconds")} for r in results],
