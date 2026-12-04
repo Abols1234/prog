@@ -19,7 +19,7 @@ Piezīmēs zem tabulas norādīti arī liekie faili un tas, kas vēl jāizlabo.
 | [Enrijs](https://github.com/EnrijsS) | – | X | – | – | – | – |  |
 | [Emīls Aivars](https://github.com/emilsaivars-web) | – | – | – | – | – | – |  |
 | [Sabīne](https://github.com/sabinjev) | – | X | X | X | – | – |  |
-| [Valters](https://github.com/vafuks) | – | X | – | – | – | – |  |
+| [Valters Kudiņš](https://github.com/vafuks) | – | X | – | – | – | – |  |
 | [Darja Lipatova](https://github.com/DarjaLipatova) | – | – | – | – | – | – |  |
 
 ¹ Mapē `life/Martins/` nav Game of Life programmas. Liekie faili: `IDEJAS.md` un `blackjack.py` (cita versija nekā `blackjack/martins/bot.py`; jāatstāj viena).
