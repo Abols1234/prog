@@ -180,6 +180,20 @@ class Board(tk.Canvas):
         offset = 3 * (cell[0] * self.width + cell[1])
         self.pixels[offset:offset+3] = color
 
+    def paint_batch(self, cells, color):
+        # Mazām izmaiņām pietiek pārkrāsot šūnu kvadrātus jau parādītajā attēlā.
+        partial = self.cell >= 1 and len(cells) <= 64
+        fill = "#" + color.hex()
+        for cell in cells:
+            if cell in (self.maze.start, self.maze.goal):
+                continue
+            self.paint(cell, color)
+            if partial:
+                y, x = (n * self.cell for n in cell)
+                self.photo.put(fill, to=(x, y, x + self.cell, y + self.cell))
+        if not partial:
+            self.render()
+
     def render(self):
         if self.maze is None:
             return
@@ -216,11 +230,14 @@ class Board(tk.Canvas):
 
     def move_actor(self, cell):
         self.actor = cell
-        self.delete("actor")
         x, y = self.center(cell)
         radius = max(2, self.cell * 0.48)
-        self.create_arc(x-radius, y-radius, x+radius, y+radius, start=30, extent=300,
-                        fill="#ffdb29", outline="#654a15", tags="actor")
+        box = (x-radius, y-radius, x+radius, y+radius)
+        if self.find_withtag("actor"):
+            self.coords("actor", *box)
+        else:
+            self.create_arc(*box, start=30, extent=300, fill="#ffdb29",
+                            outline="#654a15", tags="actor")
 
 
 class App:
@@ -322,10 +339,8 @@ class App:
             index = 0
             while index < len(cells):
                 batch = max(1, len(cells) * self.speed.get() // 650)
-                for cell in cells[index:index + batch]:
-                    self.board.paint(cell, color)
+                self.board.paint_batch(cells[index:index + batch], color)
                 index += batch
-                self.board.render()
                 yield
         if r.path:
             self.status.set("PacMan iet pa atrasto ceļu")
