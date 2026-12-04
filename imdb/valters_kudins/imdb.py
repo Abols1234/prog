@@ -33,7 +33,7 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.svm import LinearSVC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), "imdb"))  # lai var importēt imdb/load_data.py
+sys.path.insert(0, os.path.dirname(HERE))  # lai var importēt imdb/load_data.py
 from load_data import get_imdb_data  # noqa: E402
 
 OUT_DIR = os.path.join(HERE, "atskaite")
