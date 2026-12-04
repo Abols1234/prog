@@ -6,8 +6,8 @@ Q tabula ir vārdnīca: stāvoklis (virkne) -> [Q(taisni), Q(pa labi), Q(pa krei
 Atjaunošana pēc katra soļa:  Q(s,a) <- Q(s,a) + alfa * (r + gamma * max Q(s',a') - Q(s,a)),
 spēles beigās bez gamma * max locekļa.
 
-Sēklas: aģenta nejaušība `random.Random(42)`; treniņa spēlēm vides sēklas no 1000,
-validācijai 500-509. Turnīra sēklas 42-61 tiek lietotas tikai vērtēšanai.
+Sēklas: aģenta nejaušība `random.Random(42)`; treniņa spēlēm vides sēklas no 1000.
+Turnīra sēklas 42-61 tiek lietotas tikai vērtēšanai.
 """
 import json
 import random
@@ -26,7 +26,6 @@ MAPS = ["karte_1", "karte_2", "karte_3"]
 OWN_MAP = f"../{HERE.name}/karte"        # sava karte; ceļš relatīvi pret snake/maps/
 MAP_LABELS = {"karte_1": "karte_1", "karte_2": "karte_2", "karte_3": "karte_3", OWN_MAP: "sava"}
 TRAIN_SEED0 = 1000
-VALID_SEEDS = range(500, 510)
 EVAL_SEEDS = range(SEED, SEED + 20)       # turnīra sēklas 42-61
 MAX_STEPS = 5000                          # kā turnīrā
 
@@ -49,7 +48,6 @@ class Config:
     eps_end: float = 0.01
     eps_decay: float = 0.6            # kurā treniņa daļā ε sasniedz eps_end
     shaping: float = 0.0              # papildu atalgojums treniņā par tuvošanos ābolam
-    validate_every: int = 0           # 0 = bez agrās apstāšanās
 
     def eps(self, game):
         t = min(1.0, game / max(1, self.games * self.eps_decay))
@@ -62,15 +60,15 @@ class Config:
 
 EXPERIMENTS = [
     Config("E1", "Bāze: basic_features, karte_1"),
-    Config("E2", "Bāze, treniņš visās kartēs", maps=MAPS),
+    Config("E2", "Bāze, treniņš visās 3 kartēs", maps=MAPS),
     Config("E3", "Savas pazīmes: attālumi līdz šķērslim", features="attalumi", maps=MAPS),
     Config("E4", "+ strupceļa biti", features="strupcels", maps=MAPS),
-    Config("E5", "+ alfa samazināšana, γ 0,95", features="strupcels", maps=MAPS,
+    Config("E5", "+ α samazināšana 0,1→0,01, γ 0,95", features="strupcels", maps=MAPS,
            alpha_end=0.01, gamma=0.95),
-    Config("E6", "+ atalgojums par tuvošanos ābolam", features="strupcels", maps=MAPS,
+    Config("E6", "E5 + atalgojums par tuvošanos ābolam", features="strupcels", maps=MAPS,
            alpha_end=0.01, gamma=0.95, shaping=0.1),
-    Config("E7", "+ agrā apstāšanās (validācija)", features="strupcels", maps=MAPS,
-           alpha_end=0.01, gamma=0.95, shaping=0.1, validate_every=250),
+    Config("E7", "E5 + ilgāks treniņš (30 000 spēles)", features="strupcels", maps=MAPS,
+           alpha_end=0.01, gamma=0.95, games=30000),
 ]
 BEST = "E7"
 
@@ -177,29 +175,19 @@ def train(cfg, snapshots=(), log=None):
     agent = QAgent(cfg.features)
     envs = {m: make_env(m, TRAIN_SEED0) for m in cfg.maps}
     scores, saved = [], {}
-    best_valid, best_table = -1.0, None
     for game in range(cfg.games):
         if game in snapshots:
             saved[game] = agent.copy_table()
-        map_name = cfg.maps[game % len(cfg.maps)]
-        env = envs[map_name]
-        env.rng.seed(TRAIN_SEED0 + game)
+        env = envs[cfg.maps[game % len(cfg.maps)]]
+        env.rng.seed(TRAIN_SEED0 + game)          # katrai treniņa spēlei sava sēkla
         score, *_ = play_game(agent, env, cfg.eps(game),
                               (cfg.alpha_at(game), cfg.gamma, cfg.shaping))
         scores.append(score)
-        if cfg.validate_every and (game + 1) % cfg.validate_every == 0 and \
-                game + 1 >= cfg.games * cfg.eps_decay * 0.5:
-            v = sum(evaluate(agent, cfg.maps, VALID_SEEDS[:5], max_steps=2000).values())
-            if v > best_valid:
-                best_valid, best_table = v, agent.copy_table()
-            if log:
-                log(f"  {cfg.name}: spēle {game + 1}, validācija {v / len(cfg.maps):.1f}")
-        elif log and (game + 1) % 500 == 0:
-            log(f"  {cfg.name}: spēle {game + 1}, pēdējās 100 vid. {sum(scores[-100:]) / 100:.1f}")
+        if log and (game + 1) % 2000 == 0:
+            log(f"  {cfg.name}: spēle {game + 1}/{cfg.games}, ε {cfg.eps(game):.2f}, "
+                f"pēdējās 100 spēlēs vidēji {sum(scores[-100:]) / 100:.1f} āboli")
     if cfg.games in snapshots:
         saved[cfg.games] = agent.copy_table()
-    if best_table is not None:
-        agent.q = best_table
     return agent, scores, saved
 
 
@@ -208,6 +196,8 @@ def config(name):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")  # vecāka konsole var nemācēt ε, ā, ē
     cfg = config(BEST)
     print(f"Treniņš: {cfg.name} — {cfg.title}, {cfg.games} spēles kartēs {', '.join(cfg.maps)}")
     t0 = time.perf_counter()
