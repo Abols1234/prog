@@ -1,9 +1,9 @@
 """IMDB filmu atsauksmju sentimenta klasifikators.
 
 Palaišana (no jebkuras mapes):
-    python sentiments.py                 # trenē, eksperimentē, saglabā atskaiti, beigās interaktīvā pārbaude
-    python sentiments.py --bez-dialoga   # tas pats, bet bez interaktīvās daļas
-    python sentiments.py --tikai-dialogs # ielādē saglabāto modeli un uzreiz sāk interaktīvo pārbaudi
+    python imdb.py                 # trenē, eksperimentē, saglabā atskaiti, beigās interaktīvā pārbaude
+    python imdb.py --bez-dialoga   # tas pats, bet bez interaktīvās daļas
+    python imdb.py --tikai-dialogs # ielādē saglabāto modeli un uzreiz sāk interaktīvo pārbaudi
 
 Rezultāti tiek saglabāti mapē atskaite/ (grafiki, rentgens.html, kludas.txt, rezultati.csv).
 """

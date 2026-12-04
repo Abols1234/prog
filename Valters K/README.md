@@ -9,9 +9,9 @@ Uzdevums: [imdb/RULES.md](../imdb/RULES.md). Dati tiek ielādēti ar [imdb/load_
 
 ```bash
 pip install datasets scikit-learn matplotlib seaborn pandas pyarrow
-python sentiments.py                  # viss darbs (~4 min) + beigās interaktīvā pārbaude
-python sentiments.py --bez-dialoga    # tas pats bez interaktīvās daļas
-python sentiments.py --tikai-dialogs  # ielādē jau uztrenēto modeli un uzreiz ļauj rakstīt atsauksmes
+python imdb.py                  # viss darbs (~4 min) + beigās interaktīvā pārbaude
+python imdb.py --bez-dialoga    # tas pats bez interaktīvās daļas
+python imdb.py --tikai-dialogs  # ielādē jau uztrenēto modeli un uzreiz ļauj rakstīt atsauksmes
 ```
 
 Visi grafiki un faili tiek saglabāti mapē [atskaite/](atskaite/). Uztrenētais modelis tiek
