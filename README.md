@@ -2,7 +2,7 @@
 
 ## Iesniegtie darbi
 
-Atjaunots 2026-12-04 14:05. **X** — darba faili ir repozitorijā, **–** — nav iesniegts,
+Atjaunots 2026-12-04 14:15. **X** — darba faili ir repozitorijā, **–** — nav iesniegts,
 tukšs lauks — darbs vēl nav uzdots.
 Tabula rāda tikai to, vai darbs ir iesniegts, nevis tā vērtējumu.
 Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pie šī darba (cits projekts vai cits uzdevums).
@@ -10,7 +10,7 @@ Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pi
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [Martins Vaivods](https://github.com/meridian2016) | X | X | X | X | X | – |  |
-| [Pēteris Puniņš](https://github.com/pteris-biz) | – | X ¹ | X | X | X | X | X |
+| [Pēteris Puniņš](https://github.com/pteris-biz) | X | X ¹ | X | X | X | X | X |
 | [Pauls Niklavs](https://github.com/EgyptPhantom) | – | X | X | X | X | – | X |
 | [Nikita Kotovs](https://github.com/Barmennk) | – | X | X | X | – | – |  |
 | [Ervīns Zalva](https://github.com/erviins64) | – | – | X | X | – | – |  |
@@ -25,7 +25,7 @@ Piezīmēs zem tabulas norādīts, kas vēl jāizlabo, un faili, kas nepieder pi
 | [Daniels](https://github.com/danielsdambis22) | X | X | X | X | X | – |  |
 | [Eduards Smilga](https://github.com/smilgaeduards10-dot) | X | X | X | X | – | – |  |
 
-¹ Liekie faili mapē `maze/Peteris/`: `kara-spele.py` (cita spēle), `pirmais.py` un `Untitled-1.py` (citi uzdevumi).
+¹ Liekie faili mapē `maze/Peteris/`: `pirmais.py` un `Untitled-1.py` (citi uzdevumi).
 
 ² Bots ir failā `Gundars.py`, tāpēc turnīrs to neatrod. Jāpārsauc par `bot.py`.
 
