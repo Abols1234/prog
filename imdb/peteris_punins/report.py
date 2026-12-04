@@ -3,6 +3,12 @@
 Palaišana:  python report.py              -> grafiki, kļūdu analīze
             python report.py --interactive -> pēc tam var ievadīt savas atsauksmes
 """
+import os
+import sys
+
+# load_data.py atrodas mapē imdb/ (viena līmeņa augstāk)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
 import json
 import os
 import re
@@ -166,6 +172,38 @@ fig.tight_layout()
 fig.savefig(os.path.join(OUT_DIR, "6_wordclouds.png"), dpi=130)
 plt.close(fig)
 
+# ---------- Papildu: atsauksmes garuma ietekme ----------
+lengths = np.array([len(t.split()) for t in test])
+edges = [0, 50, 100, 150, 200, 300, 500, 10**6]
+labels_len = ["<50", "50–100", "100–150", "150–200", "200–300", "300–500", "500+"]
+bin_id = np.digitize(lengths, edges[1:-1])
+n_bin = np.array([(bin_id == b).sum() for b in range(len(labels_len))])
+neg_share = np.array([(y_test[bin_id == b] == 0).mean() for b in range(len(labels_len))])
+acc_bin = np.array([(pred[bin_id == b] == y_test[bin_id == b]).mean() for b in range(len(labels_len))])
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8))
+xs = np.arange(len(labels_len))
+ax1.bar(xs, neg_share * 100, color="#c0392b")
+ax1.axhline(50, color="black", ls="--", lw=0.8)
+ax1.set_ylabel("Negatīvo atsauksmju īpatsvars (%)")
+ax1.set_title("Vai garākas atsauksmes ir biežāk negatīvas?")
+ax2.bar(xs, acc_bin * 100, color="#2980b9")
+ax2.axhline(accuracy_score(y_test, pred) * 100, color="black", ls="--", lw=0.8, label="Kopējā precizitāte")
+ax2.set_ylim(80, 100)
+ax2.set_ylabel("Modeļa precizitāte (%)")
+ax2.set_title("Modeļa precizitāte pēc garuma")
+ax2.legend(loc="lower right")
+for ax, vals in ((ax1, neg_share * 100), (ax2, acc_bin * 100)):
+    ax.set_xticks(xs)
+    ax.set_xticklabels([f"{l}\n(n={n})" for l, n in zip(labels_len, n_bin)], fontsize=8)
+    ax.set_xlabel("Atsauksmes garums (vārdi)")
+    for x_, v in zip(xs, vals):
+        ax.text(x_, v + 0.4, f"{v:.1f}", ha="center", fontsize=8)
+fig.tight_layout()
+fig.savefig(os.path.join(OUT_DIR, "7_length.png"), dpi=130)
+plt.close(fig)
+print("Garuma analīze (vārdi): " + ", ".join(f"{l}: neg {n:.0%}, acc {a:.1%}" for l, n, a in zip(labels_len, neg_share, acc_bin)))
+
 doubt = (proba >= 0.45) & (proba <= 0.55)
 sure_wrong = (~correct) & ((proba < 0.1) | (proba > 0.9))
 print(f"Kļūdas šaubīgajā zonā 45-55%: {(~correct & doubt).sum()} no {(~correct).sum()}; "
@@ -254,6 +292,62 @@ span[title]{{border-radius:3px;padding:0 1px}}</style></head><body>
 with open(os.path.join(OUT_DIR, "xray.html"), "w", encoding="utf-8") as f:
     f.write(page)
 print("HTML rentgens: report/xray.html")
+
+# ---------- Viena HTML lapa ar visiem grafikiem ----------
+import base64
+
+SECTIONS = [
+    ("1_top_words.png", "1. Spēcīgākie vārdi un frāzes",
+     "15 vārdi/frāzes, kas visspēcīgāk norāda uz pozitīvu (zaļi) un negatīvu (sarkani) atsauksmi."),
+    ("2_confusion_matrix.png", "2. Kļūdu matrica", "Cik atsauksmju atpazītas pareizi un cik sajauktas."),
+    ("3_experiments.png", "3. Eksperimentu salīdzinājums",
+     "Precizitātes izmaiņas starp versijām: baseline → bigrammas → vārdnīca → algoritms."),
+    ("4_roc_pr.png", "4. ROC un Precision-Recall līknes", "Modeļa kvalitāte pie dažādiem klasifikācijas sliekšņiem."),
+    ("5_confidence_hist.png", "5. Pārliecības sadalījums",
+     "Vai modelis kļūdās tikai šaubīgajos 45–55% gadījumos, vai arī ir pārliecināts par kļūdām."),
+    ("6_wordclouds.png", "6. Vārdu mākoņi", "Katrai klasei raksturīgākie vārdi (neitrālie vārdi izfiltrēti)."),
+    ("7_length.png", "7. Atsauksmes garuma ietekme",
+     "Vai garākas atsauksmes ir biežāk negatīvas un vai modelis vienādi labi strādā ar īsām un garām."),
+]
+
+
+def img_tag(name):
+    with open(os.path.join(OUT_DIR, name), "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    return f'<img src="data:image/png;base64,{b64}" alt="{name}">'
+
+
+sections_html = "".join(
+    f"<section><h2>{t}</h2><p class='d'>{d}</p>{img_tag(n)}</section>" for n, t, d in SECTIONS
+)
+err_txt = html_lib.escape(open(os.path.join(OUT_DIR, "errors.txt"), encoding="utf-8").read())
+index = f"""<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8">
+<title>IMDB sentimenta klasifikators — atskaite</title>
+<style>
+body{{font:16px/1.6 system-ui,sans-serif;max-width:1000px;margin:2em auto;padding:0 1em;color:#222}}
+h1{{margin-bottom:.2em}} section{{margin:2.5em 0}} h2{{border-bottom:2px solid #eee;padding-bottom:.2em}}
+img{{max-width:100%;height:auto;border:1px solid #ddd;border-radius:6px}} .d{{color:#555;margin:.3em 0 .8em}}
+.kpi{{display:flex;gap:1em;flex-wrap:wrap;margin:1em 0}} .kpi div{{background:#f4f6f8;border-radius:8px;padding:.7em 1.2em}}
+.kpi b{{display:block;font-size:1.6em}}
+.card{{border:1px solid #ccc;border-radius:8px;padding:1em;margin:1em 0;font:15px/1.7 Georgia,serif}}
+.meta{{font:13px sans-serif;color:#555}} .ok{{color:#27ae60}} .bad{{color:#c0392b}}
+span[title]{{border-radius:3px;padding:0 1px}}
+pre{{white-space:pre-wrap;background:#f8f8f8;padding:1em;border-radius:6px;font-size:13px}}
+</style></head><body>
+<h1>IMDB sentimenta klasifikators</h1>
+<p>TF-IDF (1–2 grammas, min_df=2, sublinear_tf) + LogisticRegression (C=10). Testa kopa: 25 000 atsauksmju.</p>
+<div class="kpi"><div><b>{accuracy_score(y_test, pred):.4f}</b>Accuracy</div>
+<div><b>{f1_score(y_test, pred):.4f}</b>F1</div><div><b>{auc:.3f}</b>ROC AUC</div></div>
+{sections_html}
+<section><h2>8. Teksta rentgens</h2>
+<p class="d">Zaļš = vārds virza uz pozitīvu, sarkans = uz negatīvu; uzvedinot peli redzams svars.
+Rādīti tikai atsevišķu vārdu svari (bigrammas nav redzamas). Pēdējā kartīte ir modeļa kļūda.</p>
+{"".join(cards)}</section>
+<section><h2>9. Trīs pārliecinošākās kļūdas</h2><pre>{err_txt}</pre></section>
+</body></html>"""
+with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
+    f.write(index)
+print("Kopējā atskaite: report/index.html")
 
 if "--interactive" in sys.argv:
     print("Ievadi atsauksmi angļu valodā (tukša rinda = beigas):")
