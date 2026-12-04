@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"path": "../../life"
+		},
+		{
+			"path": "../../maze"
+		},
+		{
+			"path": "../../signs"
+		},
+		{
+			"path": "../../snake"
+		},
+		{
+			"path": "../../#materiali"
+		},
+		{
+			"path": "../../blackjack"
+		},
+		{
+			"path": ".."
+		}
+	]
+}
