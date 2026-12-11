@@ -8,22 +8,22 @@ Par ko atņemti punkti un jautājumi aizstāvēšanai ir sadaļā [Vērtējumi](
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Martins Vaivods](#martins-vaivods) | X | 1,0 | 1,0 | 1,0 | 0,9 | X | X | **3,9** |
-| [Pēteris Puniņš](#pēteris-puniņš) | X | 0,7 | 0,9 | 1,0 | 0,9 | X | X | **3,5** |
-| [Pauls Niklavs](#pauls-niklavs) | – | 0,7 | 1,0 | 1,0 | 0,8 | – | X | **3,5** |
-| [Nikita Kotovs](#nikita-kotovs) | – | 0,8 | 1,0 | 1,0 | 1,0 | X | X | **3,8** |
-| [Ervīns Zalva](#ervīns-zalva) | – | 0,8 | 0,9 | 1,0 | – | – | X | **2,7** |
-| [Kristers Kalniņš](#kristers-kalniņš) | X | 0,6 | 0,9 | 1,0 | 1,0 | X | X | **3,5** |
-| [Gundars Vaivads](#gundars-vaivads) | – | 1,0 | 0,9 | 1,0 | 0,9 | X | X | **3,8** |
-| [Enrijs](#enrijs) | X | 0,7 | 0,9 | 1,0 | 0,9 | – | – | **3,5** |
-| [Emīls Aivars](#emīls-aivars) | X | 0,7 | 1,0 | 1,0 | 1,0 | – | – | **3,7** |
-| [Sabīne](#sabīne) | – | 0,7 | 1,0 | 1,0 | – | – | – | **2,7** |
-| [Valters Kudiņš](#valters-kudiņš) | X | 0,7 | 1,0 | 1,0 | 1,0 | X | X | **3,7** |
-| [Darja Lipatova](#darja-lipatova) | X | 0,9 | 0,8 | 1,0 | 0,8 | – | – | **3,5** |
 | [Arturs](#arturs) | X | 1,0 | 1,0 | 1,0 | 1,0 | X | X | **4,0** |
 | [Daniels](#daniels) | X | 1,0 | 1,0 | 1,0 | 1,0 | X | X | **4,0** |
-| [Eduards Smilga](#eduards-smilga) | X | 1,0 | 0,9 | 1,0 | 1,0 | X | – | **3,9** |
+| [Darja](#darja) | X | 0,9 | 0,8 | 1,0 | 0,8 | – | – | **3,5** |
+| [Eduards](#eduards) | X | 1,0 | 0,9 | 1,0 | 1,0 | X | – | **3,9** |
+| [Emīls](#emīls) | X | 0,7 | 1,0 | 1,0 | 1,0 | – | – | **3,7** |
 | [Enia](#enia) | – | 0,9 | – | – | – | – | – | **0,9** |
+| [Enrijs](#enrijs) | X | 0,7 | 0,9 | 1,0 | 0,9 | – | – | **3,5** |
+| [Ervīns](#ervīns) | – | 0,8 | 0,9 | 1,0 | – | – | X | **2,7** |
+| [Gundars](#gundars) | – | 1,0 | 0,9 | 1,0 | 0,9 | X | X | **3,8** |
+| [Kristers](#kristers) | X | 0,6 | 0,9 | 1,0 | 1,0 | X | X | **3,5** |
+| [Martins](#martins) | X | 1,0 | 1,0 | 1,0 | 0,9 | X | X | **3,9** |
+| [Nikita](#nikita) | – | 0,8 | 1,0 | 1,0 | 1,0 | X | X | **3,8** |
+| [Pauls](#pauls) | – | 0,7 | 1,0 | 1,0 | 0,8 | – | X | **3,5** |
+| [Pēteris](#pēteris) | X | 0,7 | 0,9 | 1,0 | 0,9 | X | X | **3,5** |
+| [Sabīne](#sabīne) | – | 0,7 | 1,0 | 1,0 | – | – | – | **2,7** |
+| [Valters](#valters) | X | 0,7 | 1,0 | 1,0 | 1,0 | X | X | **3,7** |
 | [Žanete](#žanete) | – | 0,8 | – | – | – | – | – | **0,8** |
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
@@ -130,7 +130,7 @@ Jautājumi:
 4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
 5. Ko atgriež `predict_proba` un kā no tā iegūst pārliecību?
 
-### Darja Lipatova
+### Darja
 
 **Labirints: 0,9**
 
@@ -186,7 +186,7 @@ Jautājumi:
 4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
 5. Kāpēc bigrammas uzlaboja rezultātu?
 
-### Eduards Smilga
+### Eduards
 
 **Labirints: 1,0**
 
@@ -232,7 +232,7 @@ Jautājumi:
 4. Kļūda #7109: kāpēc vārdu modelis nesaprot ironiju beigās?
 5. Kāpēc `model.joblib` ir `.gitignore`?
 
-### Emīls Aivars
+### Emīls
 
 **Labirints: 0,7**
 
@@ -352,7 +352,7 @@ Jautājumi:
 4. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
 5. Kāpēc LinearSVC nedod `predict_proba`?
 
-### Ervīns Zalva
+### Ervīns
 
 **Labirints: 0,8**
 
@@ -393,7 +393,7 @@ Jautājumi:
 4. Kāpēc mīkstu 18 pret 9 ņem kārti?
 5. Kā pārbaudīji, ka bots nekad neatgriež neatļautu likmi?
 
-### Gundars Vaivads
+### Gundars
 
 **Labirints: 1,0**
 
@@ -443,7 +443,7 @@ Jautājumi:
 4. Kāpēc stop-vārdiem saglabāji noliegumus?
 5. Kāpēc Naive Bayes bija vājāks par loģistisko regresiju? Ko nozīmē „naivais” pieņēmums?
 
-### Kristers Kalniņš
+### Kristers
 
 **Labirints: 0,6**
 
@@ -495,7 +495,7 @@ Jautājumi:
 4. Izvēlies vienu no 3 kļūdām un paskaidro, kāpēc modelis kļūdījās.
 5. Ko atgriež `predict_proba` un kā no tā iegūst pārliecību?
 
-### Martins Vaivods
+### Martins
 
 **Labirints: 1,0**
 
@@ -541,7 +541,7 @@ Jautājumi:
 4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
 5. Kāpēc labākais modelis ir ar C=10, nevis C=1?
 
-### Nikita Kotovs
+### Nikita
 
 **Labirints: 0,8**
 
@@ -588,7 +588,7 @@ Jautājumi:
 4. Ko pārbauda `test_sentiment.py`?
 5. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
 
-### Pauls Niklavs
+### Pauls
 
 **Labirints: 0,7**
 
@@ -641,7 +641,7 @@ Jautājumi:
 4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
 5. Ko atgriež `predict_proba` un kā no tā iegūst pārliecību?
 
-### Pēteris Puniņš
+### Pēteris
 
 **Labirints: 0,7**
 
@@ -734,7 +734,7 @@ Jautājumi:
 4. Kāpēc likme vienmēr 10? Vai ar to var uzvarēt turnīrā?
 5. Kas ir mīksta roka, un kā tavs `hand_value` to apstrādā?
 
-### Valters Kudiņš
+### Valters
 
 **Labirints: 0,7**
 
