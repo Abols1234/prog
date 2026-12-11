@@ -8,21 +8,21 @@ Par ko atņemti punkti un jautājumi aizstāvēšanai ir sadaļā [Vērtējumi](
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Martins Vaivods](https://github.com/meridian2016) | X | 0,7 | 0,9 | X | X | – |  | **1,6** |
-| [Pēteris Puniņš](https://github.com/pteris-biz) | X | 0,7 | 0,9 | X | X | X | X | **1,6** |
-| [Pauls Niklavs](https://github.com/EgyptPhantom) | – | 0,7 | 1,0 | X | X | – | X | **1,7** |
-| [Nikita Kotovs](https://github.com/Barmennk) | – | 0,8 | 1,0 | X | – | – |  | **1,8** |
-| [Ervīns Zalva](https://github.com/erviins64) | – | – | 0,9 | X | – | – |  | **0,9** |
-| [Kristers Kalniņš](https://github.com/kristersk25) | X | 0,6 | 0,9 | X | X | X | X | **1,5** |
-| [Gundars Vaivads](https://github.com/Guncha361) | – | 0,5 | 0,9 | X | X | – |  | **1,4** |
-| [Enrijs](https://github.com/EnrijsS) | X | 0,7 | 0,9 | X | X | – |  | **1,6** |
+| [Martins Vaivods](https://github.com/meridian2016) | X | 0,7 | 0,9 | 1,0 | X | X | X | **2,6** |
+| [Pēteris Puniņš](https://github.com/pteris-biz) | X | 0,7 | 0,9 | 1,0 | X | X | X | **2,6** |
+| [Pauls Niklavs](https://github.com/EgyptPhantom) | – | 0,7 | 1,0 | 1,0 | X | – | X | **2,7** |
+| [Nikita Kotovs](https://github.com/Barmennk) | – | 0,8 | 1,0 | 1,0 | – | – |  | **2,8** |
+| [Ervīns Zalva](https://github.com/erviins64) | – | 0,8 | 0,9 | 1,0 | – | – |  | **2,7** |
+| [Kristers Kalniņš](https://github.com/kristersk25) | X | 0,6 | 0,9 | 1,0 | X | X | X | **2,5** |
+| [Gundars Vaivads](https://github.com/Guncha361) | – | 0,5 | 0,9 | 1,0 | X | – |  | **2,4** |
+| [Enrijs](https://github.com/EnrijsS) | X | 0,7 | 0,9 | 1,0 | X | – |  | **2,6** |
 | [Emīls Aivars](https://github.com/emilsaivars-web) | – | – | – | – | – | – |  | – |
-| [Sabīne](https://github.com/sabinjev) | – | 0,7 | 1,0 | X | – | – |  | **1,7** |
-| [Valters Kudiņš](https://github.com/vafuks) | X | 0,7 | 1,0 | X | X | X | X | **1,7** |
-| [Darja Lipatova](https://github.com/DarjaLipatova) | X | 0,9 | 0,8 | X | X | – |  | **1,7** |
-| [Arturs](https://github.com/Abols1234) | X | 1,0 | 1,0 | X | X | – | X | **2,0** |
-| [Daniels](https://github.com/danielsdambis22) | X | 1,0 | 1,0 | X | X | X | X | **2,0** |
-| [Eduards Smilga](https://github.com/smilgaeduards10-dot) | X | 1,0 | 0,9 | X | – | – |  | **1,9** |
+| [Sabīne](https://github.com/sabinjev) | – | 0,7 | 1,0 | 1,0 | – | – |  | **2,7** |
+| [Valters Kudiņš](https://github.com/vafuks) | X | 0,7 | 1,0 | 1,0 | X | X | X | **2,7** |
+| [Darja Lipatova](https://github.com/DarjaLipatova) | X | 0,9 | 0,8 | 1,0 | X | – |  | **2,7** |
+| [Arturs](https://github.com/Abols1234) | X | 1,0 | 1,0 | 1,0 | X | – | X | **3,0** |
+| [Daniels](https://github.com/danielsdambis22) | X | 1,0 | 1,0 | 1,0 | X | X | X | **3,0** |
+| [Eduards Smilga](https://github.com/smilgaeduards10-dot) | X | 1,0 | 0,9 | 1,0 | – | – |  | **2,9** |
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
 
@@ -66,6 +66,16 @@ Jautājumi:
 4. Kā tu klasificē „atvērtu četrinieku” un kāpēc tas nozīmē uzvaru?
 5. Kāpēc novērtējumu var atjaunot inkrementāli, mainot tikai 4 līnijas?
 
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā tu aprēķini dīlera iznākumu varbūtības (17–21, bust) no atvērtās kārts?
+2. Kā aprēķina HIT sagaidāmo vērtību? Kāpēc vajag rekursiju?
+3. Kāpēc pret dīlera dūzi vai desmitnieku tavs bots dubulto retāk nekā pamatstratēģijā?
+4. Kā no EV iegūsti likmi? Kāpēc pie +2 % liek maksimumu?
+5. Ko parādīja `simulacija.py`?
+
 ### Daniels
 
 **Labirints: 1,0**
@@ -87,6 +97,16 @@ Jautājumi:
 3. Kā `_pick_swap_two` izvēlas divus akmeņus?
 4. Kāpēc tikai 10 kandidāti otrajā pārbaudē?
 5. Kā tu bota domāšanu padziļinātu vēl vienu gājienu?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā aprēķina Hi-Lo *running count* un *true count*?
+2. Kāpēc likme aug, kad *true count* ir pozitīvs?
+3. Kuras novirzes no pamatstratēģijas tu izmanto un kāpēc tieši pie tiem sliekšņiem?
+4. Kāpēc maksimālā likme ir 80, nevis 200?
+5. Kas mainītos, ja dīleris pārbaudītu blackjack (peek)?
 
 ### Darja Lipatova
 
@@ -119,6 +139,16 @@ Jautājumi:
 4. Kāpēc gājienam pieskaita `random.randint(0, 5)`?
 5. Kā tu bota failu iesniegtu pareizi, lai turnīrs to atrastu?
 
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā tavs bots aprēķina *true count*?
+2. Kāpēc likme ir 10, ja *true count* ir zem 1,5?
+3. Kāpēc ar bankroll zem 400 likme tiek samazināta?
+4. Kad tavs bots dala pārus un kāpēc?
+5. Kā tu pārbaudīji, ka bots strādā?
+
 ### Eduards Smilga
 
 **Labirints: 1,0**
@@ -144,6 +174,16 @@ Jautājumi:
 3. Kāpēc `_balance` ņem vidējo no diviem meklēšanas dziļumiem?
 4. Kāpēc piespiedu gājiens nesamazina dziļumu (`next_depth = depth if forced`)?
 5. Ko pārbauda `test_bot.py`?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kas ir *Illustrious 18* un kāpēc 16 pret 10 pie TC ≥ 0 jāstāv?
+2. Kāpēc likmi ierobežo līdz 10 % bankroll?
+3. Ko pārbauda tavi testi `test_bot.py`?
+4. Ko rāda `simulate.py` salīdzinājums?
+5. Kā mainītos stratēģija, ņemot vērā, ka dīleris šeit nepārbauda blackjack?
 
 ### Enrijs
 
@@ -177,7 +217,32 @@ Jautājumi:
 4. Kas ir PVS (meklēšana ar nulles logu)?
 5. Kāpēc pietiek pārrēķināt 4 līnijas pēc gājiena?
 
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā tu aprēķini dīlera iznākumu varbūtības?
+2. Ko nozīmē „pamatstratēģija, pielāgota šai kurpei”?
+3. Kā aprēķini nākamās partijas priekšrocību `round_edge`?
+4. Kāpēc pret dūzi dubulto un dala retāk?
+5. Kāpēc likme jau pie TC +2,6 ir 200? Kāds ir risks?
+
 ### Ervīns Zalva
+
+**Labirints: 0,8**
+
+Atņemts:
+
+- L4 Pats atrod kartes (−0,1): Kartes atver ar dialogu vai komandrindā; kursabiedru kartes pats nemeklē. Kursabiedru *risinātāju* ceļi ir ierakstīti kodā, un 2 no 6 (`Nezinams/solve_maze.py`, `Valters K/pacman.py`) `prog` repozitorijā nav.
+- L5 Sava karte (−0,1): Savas kartes faila nav (ir ģenerators un saglabāšana, bet mapē `.txt` nav).
+
+Jautājumi:
+
+1. Kā tavs BFS atjauno ceļu no A līdz B? Kam vajadzīga vārdnīca `parents`?
+2. Ar ko A* atšķiras no BFS, un kāpēc abi dod vienādu soļu skaitu?
+3. Kā strādā meklēšanas atskaņošana (`Replay`): kas ir viens „notikums”?
+4. Kāpēc „Compare” rāda kļūdu `Nezinams` un `Valters K`? Kā programmai pašai atrast kursabiedru kartes un risinātājus?
+5. Kāpēc tavi testi `prog` repozitorijā neiziet?
 
 **Tic-Tac-Toe: 0,9**
 
@@ -192,6 +257,16 @@ Jautājumi:
 3. Kāpēc 0,88 s budžets ir riskants, ja limits ir 1 s?
 4. Kā `_balanced_swap_moves` izvēlas `PLACE_TWO` pāri?
 5. Kāpēc `_validate_board` met kļūdu? Kas notiktu turnīrā?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā aprēķina *true count*?
+2. Kāpēc pie TC ≥ 4 uzreiz 200?
+3. Kad tavs bots dubulto?
+4. Kāpēc mīkstu 18 pret 9 ņem kārti?
+5. Kā pārbaudīji, ka bots nekad neatgriež neatļautu likmi?
 
 ### Gundars Vaivads
 
@@ -226,6 +301,16 @@ Jautājumi:
 4. Ko dara `_threat_moves`?
 5. Kāpēc laika budžets ir 0,84 s?
 
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kas ir Kelly formula un kāpēc tu liec tikai daļu no Kelly likmes?
+2. Ko nozīmē `DEALER_PEEKS = True`? Vai šajā turnīrā dīleris pārbauda blackjack?
+3. Kā tu aprēķini sagaidāmo vērtību, kad kārtis uz galda vēl nav `history`?
+4. Kāpēc vajag laika budžetu, ja aprēķins ir ātrs?
+5. Kā tu pārbaudītu, ka modelis atbilst turnīram?
+
 ### Kristers Kalniņš
 
 **Labirints: 0,6**
@@ -257,6 +342,16 @@ Jautājumi:
 2. Kas ir VCT un kāpēc tas ir dārgāks par VCF?
 3. Ko nozīmē transpozīciju tabulas karogi 0, 1, 2?
 5. Kā `_o_is_better` izlemj Swap2 krāsu?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā tu aprēķini dīlera iznākumu sadalījumu ar kāršu izņemšanu?
+2. Kāpēc Kelly reizini ar 3? Ko tas nozīmē riskam?
+3. Kā tu pārbaudīji priekšrocības novērtējumu ar 400 000 partijām?
+4. Kāpēc šajā turnīrā 11 pret dūzi nav vienmēr jādubulto?
+5. Kam ir `play_gui.py`?
 
 ### Martins Vaivods
 
@@ -290,6 +385,16 @@ Jautājumi:
 4. Kas ir draudu paplašināšana un kāpēc piespiedu gājiens nesamazina dziļumu?
 5. Kāpēc importā izsauc `gc` un būvē tabulas? Cik ilgi tas aizņem?
 
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā aprēķina *true count*?
+2. Kāpēc pie TC 0 liec 20, nevis 10? Kāda ir spēlētāja priekšrocība pie TC 0?
+3. Kā strādā `_pair_action`?
+4. Ko dara globālais `_true_count_now`?
+5. Kā uzlabotu botu?
+
 ### Nikita Kotovs
 
 **Labirints: 0,8**
@@ -316,6 +421,16 @@ Jautājumi:
 3. Kāpēc `_search` pie bloka nesamazina dziļumu tāpat kā parastam gājienam?
 4. Kā `swap2_respond` izvēlas `PLACE_TWO` pāri?
 5. Kāpēc laika budžets ir 0,45 s, ja limits ir 1 s?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kāpēc sākumā liec ~100 arī pie neitrālas kurpes? Kā tas palīdz uzvarēt turnīrā?
+2. Kāda atšķirība starp `finite=True` un `False` dīlera modelī?
+3. Kā aprēķini nākamās partijas priekšrocību?
+4. Kāpēc likme nekad nepārsniedz trešdaļu bankroll?
+5. Kāpēc tavs bots ir lēnākais? Kā to paātrināt?
 
 ### Pauls Niklavs
 
@@ -344,6 +459,16 @@ Jautājumi:
 3. Kāpēc O vērtību reizina ar 1,15?
 4. Bots skatās tikai vienu gājienu. Kāds pretinieka gājiens to pieķer?
 5. Kā `gui.py` atdala spēli no bota?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā `_model` aprēķina dīlera iznākumus?
+2. Ko nozīmē `(edge − 0,001) / 1,3` likmes formulā?
+3. Kāpēc likme ir ne vairāk par ceturtdaļu bankroll?
+4. Kā tu ņem vērā, ka dīleris nepārbauda blackjack?
+5. Kā tu pārbaudīji, ka bots ir izdevīgāks par pamatstratēģiju?
 
 ### Pēteris Puniņš
 
@@ -376,6 +501,16 @@ Jautājumi:
 3. Kāpēc Swap2 atklātnei ir nejauša simetrija?
 4. Ko tu pārbaudīji ar `v2_izstrade/arena.py`? Kas mainījās no v1 uz v2?
 
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā tavs bots zina, cik partiju vēl atlicis? Kas notiks, ja turnīrā būs 200 partijas?
+2. Kāpēc beigās, esot priekšā, liec minimumu, bet atpaliekot — vairāk?
+3. Kā aprēķini priekšrocību `_edge` no kurpes sastāva?
+4. Kā izvēlējies parametrus `TARGET`, `BASE_BET`, `EDGE_GAIN`?
+5. Ko parādīja `table_sim.py` pret YOLO botu?
+
 ### Sabīne
 
 **Labirints: 0,7**
@@ -404,6 +539,16 @@ Jautājumi:
 4. Kas notiek, ja pretiniekam ir atvērts trijnieks?
 5. Ko tu uzlabotu vispirms?
 
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kāpēc vienmēr dala dūžus un astotniekus?
+2. Kāpēc pret dīlera 2–6 stāv jau ar 13?
+3. Kāpēc tavs bots neizmanto `history`? Kā to varētu izmantot?
+4. Kāpēc likme vienmēr 10? Vai ar to var uzvarēt turnīrā?
+5. Kas ir mīksta roka, un kā tavs `hand_value` to apstrādā?
+
 ### Valters Kudiņš
 
 **Labirints: 0,7**
@@ -431,6 +576,16 @@ Jautājumi:
 3. Kāpēc pēc izvēlētā gājiena pārbauda pretinieka VCF?
 4. Kāpēc budžets ir 0,45 s, lai gan limits ir 1 s?
 5. Kā `ordered_moves` kārto gājienus un kāpēc tas svarīgi alfa-beta?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kā aprēķini STAND sagaidāmo vērtību?
+2. Kāpēc lēmumiem lieto EV, bet likmei Hi-Lo?
+3. Kāpēc mērķis 1500 un bāzes likme 100? Kā to pārbaudīji?
+4. Ko nozīmē „+53 ± 13 žetoni”?
+5. Kāpēc 8+8 pret 10 nedala?
 
 ### Kritēriji
 
