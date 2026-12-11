@@ -36,10 +36,13 @@ RESULTS = REPORT_DIR / "experiments.json"
 
 
 def overfit_epoch(hist):
-    """Epoha, pēc kuras validācijas loss sāk augt (minimālais val loss), vai None, ja tas krīt līdz beigām."""
+    """Epoha, pēc kuras sākas pārmācīšanās: validācijas loss ir mazākais pirmajos 70 % epohu
+    un līdz beigām pieaug vismaz par 5 %, kamēr treniņa loss turpina kristies. Citādi None."""
     losses = [h["val_loss"] for h in hist]
     k = int(np.argmin(losses))
-    return hist[k]["epoch"] if k < len(losses) - 2 else None
+    if k < 0.7 * len(losses) and losses[-1] > 1.05 * losses[k] and hist[-1]["train_loss"] < hist[k]["train_loss"]:
+        return hist[k]["epoch"]
+    return None
 
 
 def plot_curves(results, path, current=None):
