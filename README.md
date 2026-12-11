@@ -3,26 +3,28 @@
 ## Iesniegtie darbi
 
 Atjaunots 2026-12-11. Skaitlis — darba vērtējums punktos, **X** — iesniegts, vēl nav novērtēts,
-**–** — nav iesniegts, tukšs lauks — darbs vēl nav uzdots. **Kopā** — visu novērtēto darbu punktu summa.
+**–** — nav iesniegts. **Kopā** — visu novērtēto darbu punktu summa.
 Par ko atņemti punkti un jautājumi aizstāvēšanai ir sadaļā [Vērtējumi](#vērtējumi) faila beigās.
 
 | Students | Game of Life | Labirints | Tic-Tac-Toe | Blackjack | IMDB | Ceļa zīmes | Čūska | Kopā |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| [Martins Vaivods](https://github.com/meridian2016) | X | 0,7 | 0,9 | 1,0 | X | X | X | **2,6** |
-| [Pēteris Puniņš](https://github.com/pteris-biz) | X | 0,7 | 0,9 | 1,0 | X | X | X | **2,6** |
-| [Pauls Niklavs](https://github.com/EgyptPhantom) | – | 0,7 | 1,0 | 1,0 | X | – | X | **2,7** |
-| [Nikita Kotovs](https://github.com/Barmennk) | – | 0,8 | 1,0 | 1,0 | – | – |  | **2,8** |
-| [Ervīns Zalva](https://github.com/erviins64) | – | 0,8 | 0,9 | 1,0 | – | – |  | **2,7** |
-| [Kristers Kalniņš](https://github.com/kristersk25) | X | 0,6 | 0,9 | 1,0 | X | X | X | **2,5** |
-| [Gundars Vaivads](https://github.com/Guncha361) | – | 0,5 | 0,9 | 1,0 | X | – |  | **2,4** |
-| [Enrijs](https://github.com/EnrijsS) | X | 0,7 | 0,9 | 1,0 | X | – |  | **2,6** |
-| [Emīls Aivars](https://github.com/emilsaivars-web) | – | – | – | – | – | – |  | – |
-| [Sabīne](https://github.com/sabinjev) | – | 0,7 | 1,0 | 1,0 | – | – |  | **2,7** |
-| [Valters Kudiņš](https://github.com/vafuks) | X | 0,7 | 1,0 | 1,0 | X | X | X | **2,7** |
-| [Darja Lipatova](https://github.com/DarjaLipatova) | X | 0,9 | 0,8 | 1,0 | X | – |  | **2,7** |
-| [Arturs](https://github.com/Abols1234) | X | 1,0 | 1,0 | 1,0 | X | – | X | **3,0** |
-| [Daniels](https://github.com/danielsdambis22) | X | 1,0 | 1,0 | 1,0 | X | X | X | **3,0** |
-| [Eduards Smilga](https://github.com/smilgaeduards10-dot) | X | 1,0 | 0,9 | 1,0 | – | – |  | **2,9** |
+| [Martins Vaivods](#martins-vaivods) | X | 1,0 | 1,0 | 1,0 | 0,9 | X | X | **3,9** |
+| [Pēteris Puniņš](#pēteris-puniņš) | X | 0,7 | 0,9 | 1,0 | 0,9 | X | X | **3,5** |
+| [Pauls Niklavs](#pauls-niklavs) | – | 0,7 | 1,0 | 1,0 | 0,8 | – | X | **3,5** |
+| [Nikita Kotovs](#nikita-kotovs) | – | 0,8 | 1,0 | 1,0 | 1,0 | X | X | **3,8** |
+| [Ervīns Zalva](#ervīns-zalva) | – | 0,8 | 0,9 | 1,0 | – | – | X | **2,7** |
+| [Kristers Kalniņš](#kristers-kalniņš) | X | 0,6 | 0,9 | 1,0 | 1,0 | X | X | **3,5** |
+| [Gundars Vaivads](#gundars-vaivads) | – | 1,0 | 0,9 | 1,0 | 0,9 | X | X | **3,8** |
+| [Enrijs](#enrijs) | X | 0,7 | 0,9 | 1,0 | 0,9 | – | – | **3,5** |
+| [Emīls Aivars](#emīls-aivars) | X | 0,7 | 1,0 | 1,0 | 1,0 | – | – | **3,7** |
+| [Sabīne](#sabīne) | – | 0,7 | 1,0 | 1,0 | – | – | – | **2,7** |
+| [Valters Kudiņš](#valters-kudiņš) | X | 0,7 | 1,0 | 1,0 | 1,0 | X | X | **3,7** |
+| [Darja Lipatova](#darja-lipatova) | X | 0,9 | 0,8 | 1,0 | 0,8 | – | – | **3,5** |
+| [Arturs](#arturs) | X | 1,0 | 1,0 | 1,0 | 1,0 | X | X | **4,0** |
+| [Daniels](#daniels) | X | 1,0 | 1,0 | 1,0 | 1,0 | X | X | **4,0** |
+| [Eduards Smilga](#eduards-smilga) | X | 1,0 | 0,9 | 1,0 | 1,0 | X | – | **3,9** |
+| [Enia](#enia) | – | 0,9 | – | – | – | – | – | **0,9** |
+| [Žanete](#žanete) | – | 0,8 | – | – | – | – | – | **0,8** |
 
 Ja tavs darbs ir gatavs, bet tabulā nav atzīmēts, iesūti to ar Pull Request.
 
@@ -76,6 +78,16 @@ Jautājumi:
 4. Kā no EV iegūsti likmi? Kāpēc pie +2 % liek maksimumu?
 5. Ko parādīja `simulacija.py`?
 
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kāpēc C izvēlies uz validācijas daļas, nevis testa kopas?
+3. Kāpēc Naive Bayes bija vājāks par loģistisko regresiju? Ko nozīmē „naivais” pieņēmums?
+4. Izvēlies vienu no 3 kļūdām un paskaidro, kāpēc modelis kļūdījās.
+5. Ko rāda garuma analīze?
+
 ### Daniels
 
 **Labirints: 1,0**
@@ -107,6 +119,16 @@ Jautājumi:
 3. Kuras novirzes no pamatstratēģijas tu izmanto un kāpēc tieši pie tiem sliekšņiem?
 4. Kāpēc maksimālā likme ir 80, nevis 200?
 5. Kas mainītos, ja dīleris pārbaudītu blackjack (peek)?
+
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kāpēc saglabāji modeli `imdb_model.joblib`? Kas notiek, ja maina `scikit-learn` versiju?
+3. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
+4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
+5. Ko atgriež `predict_proba` un kā no tā iegūst pārliecību?
 
 ### Darja Lipatova
 
@@ -149,6 +171,21 @@ Jautājumi:
 4. Kad tavs bots dala pārus un kāpēc?
 5. Kā tu pārbaudīji, ka bots strādā?
 
+**IMDB: 0,8**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): Nav interaktīvas ievades: tiek pārbaudīts viens iebūvēts teikums. 3 kļūdas tiek izdrukātas, bet nav izskaidrotas.
+- I5 Palaižams, bez datiem, atskaite (−0,1): Palaižams (43 s), dati nav repozitorijā, bet nav README vai atskaites; grafiki nav iesniegti.
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kā lietotājs var pārbaudīt savu atsauksmi tavā programmā?
+3. Kāpēc Naive Bayes bija vājāks par loģistisko regresiju? Ko nozīmē „naivais” pieņēmums?
+4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
+5. Kāpēc bigrammas uzlaboja rezultātu?
+
 ### Eduards Smilga
 
 **Labirints: 1,0**
@@ -184,6 +221,80 @@ Jautājumi:
 3. Ko pārbauda tavi testi `test_bot.py`?
 4. Ko rāda `simulate.py` salīdzinājums?
 5. Kā mainītos stratēģija, ņemot vērā, ka dīleris šeit nepārbauda blackjack?
+
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kas ir NB-TF-IDF un kāpēc tas bija labāks par parasto TF-IDF?
+3. Kāpēc eksperimentus salīdzini uz validācijas, nevis testa kopas?
+4. Kļūda #7109: kāpēc vārdu modelis nesaprot ironiju beigās?
+5. Kāpēc `model.joblib` ir `.gitignore`?
+
+### Emīls Aivars
+
+**Labirints: 0,7**
+
+Atņemts:
+
+- L3 Soļi un laiks (−0,1): Tikai soļu skaits, laiku nemēra, algoritmi netiek salīdzināti.
+- L4 Pats atrod kartes (−0,1): Meklē tikai `maze_*.txt` savā mapē.
+- L5 Sava karte (−0,1): Abas kartes ir kopīgo karšu kopijas.
+
+Jautājumi:
+
+1. Kāpēc BFS atrod īsāko ceļu?
+2. Ko pārbauda tavs tests `test_abi_labirinti`?
+3. Kā tu izmērītu algoritma darbības laiku?
+4. Kā programma atrastu kursa biedru kartes apakšmapēs?
+5. Kā izveidot savu karti, kas atšķiras no kopīgajām?
+
+**Tic-Tac-Toe: 1,0**
+
+Jautājumi:
+
+1. Kā `line_score` atšķir atvērtu trijnieku no slēgta?
+2. Kāpēc aizsardzībai ir koeficients 1,1?
+3. Ko pārbauda `window_score`, ko neredz `line_score`?
+4. Kas notiek, ja pretiniekam ir divi draudi vienlaikus?
+5. Kā `swap2_final_choice` izvēlas krāsu?
+
+**Blackjack: 1,0**
+
+Jautājumi:
+
+1. Kāpēc pret dīlera 2–6 tu stāvi ar 13–16?
+2. Kāpēc vienmēr dala 8 un dūžus?
+3. Kā `hand_value` saskaita dūžus?
+4. Kā tu izmantotu `history`, lai mainītu likmi?
+5. Kāpēc likme ir 20, nevis 10?
+
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kāpēc modeli izvēlies pēc validācijas F1, nevis pēc testa rezultāta?
+3. Kāpēc Naive Bayes bija vājāks par loģistisko regresiju? Ko nozīmē „naivais” pieņēmums?
+4. Paskaidro savu otro kļūdu: kāpēc pozitīva atsauksme saņēma 99 % negatīvu prognozi?
+5. Ko atgriež `predict_proba` un kā no tā iegūst pārliecību?
+
+### Enia
+
+**Labirints: 0,9**
+
+Atņemts:
+
+- L5 Sava karte (−0,1): `karte.txt` ir kopīgās `maze_15x25.txt` kopija.
+
+Jautājumi:
+
+1. Kāpēc BFS atrod īsāko ceļu, bet DFS ne vienmēr?
+2. Ko dara rinda `if cost != costs[current]: continue` A* algoritmā?
+3. Kāpēc A* pārbauda mazāk šūnu nekā BFS?
+4. Kā tu izveidotu savu karti, lai BFS un DFS ceļi atšķirtos?
+5. Ko vajadzētu mainīt, lai programma pati atrisinātu visas atrastās kartes?
 
 ### Enrijs
 
@@ -226,6 +337,20 @@ Jautājumi:
 3. Kā aprēķini nākamās partijas priekšrocību `round_edge`?
 4. Kāpēc pret dūzi dubulto un dala retāk?
 5. Kāpēc likme jau pie TC +2,6 ir 200? Kāds ir risks?
+
+**IMDB: 0,9**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): Interaktīvi strādā (varbūtība un stiprākie vārdi), bet kļūdu „iemesli” ģenerēti pēc šablona (noliegums, garums, vārdi). Pirmās trīs kļūdas tekstā ir skaidri negatīvas, tātad etiķetes kļūda, bet skaidrojums to neatpazīst. Virsrakstā kļūda: „modelis: pozitīva ar 0.0%”.
+
+Jautājumi:
+
+1. Kas ir NB-LogReg? Kā Naive Bayes attiecības tiek izmantotas loģistiskajā regresijā?
+2. Izlasi kļūdu 1 („Haggard”). Vai atsauksme tiešām ir pozitīva? Ko tas nozīmē?
+3. Kā tavs kods izvēlas kļūdas „iemeslu”? Vai tas der katrai atsauksmei?
+4. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
+5. Kāpēc LinearSVC nedod `predict_proba`?
 
 ### Ervīns Zalva
 
@@ -270,22 +395,15 @@ Jautājumi:
 
 ### Gundars Vaivads
 
-**Labirints: 0,5**
-
-Atņemts:
-
-- L1 Kopīgais formāts, atrisina (−0,1): Programma ir kursa materiāls `#materiali/solve_maze.py` bez izmaiņām (fails identisks).
-- L2 Vizuāli (−0,1): Skat. L1.
-- L3 Soļi un laiks (−0,1): Skat. L1. Turklāt salīdzina tikai ceļu garumus, laiku nemēra.
-- L4 Pats atrod kartes (−0,1): Trīs fiksēti failu nosaukumi savā mapē.
-- L5 Sava karte (−0,1): Kartes ir kopīgo kartu kopijas.
+**Labirints: 1,0**
 
 Jautājumi:
 
-2. Paskaidro, kā `find_all_paths` atrod visus ceļus. Kāpēc lielā kartē ar cilpām tas var nebeigties?
-3. Kāpēc `find_path` (BFS) atrod īsāko ceļu?
-4. Kā tu programmai pievienotu laika mērīšanu?
-5. Izveido savu karti: kādam formātam tā jāatbilst?
+1. Kāpēc A* pārbauda mazāk šūnu nekā BFS, bet atrod tikpat īsu ceļu?
+2. Kā tavs ģenerators izveido cilpas? Kāpēc kopīgajās kartēs visi algoritmi atrod vienu ceļu?
+3. Kāpēc labās rokas likums ne vienmēr atrod īsāko ceļu?
+4. Kā programma atpazīst, ka divas kartes ir vienādas?
+5. Kāpēc mazām kartēm laiku mēri kā vidējo no vairākām palaišanām?
 
 **Tic-Tac-Toe: 0,9**
 
@@ -310,6 +428,20 @@ Jautājumi:
 3. Kā tu aprēķini sagaidāmo vērtību, kad kārtis uz galda vēl nav `history`?
 4. Kāpēc vajag laika budžetu, ja aprēķins ir ātrs?
 5. Kā tu pārbaudītu, ka modelis atbilst turnīram?
+
+**IMDB: 0,9**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): `--interactive` strādā, bet visām 3 kļūdām viens un tas pats teikums ar ievietotiem vārdiem („Teksts satur daudz pozitīvi vērtētu leksisku pazīmju (…)”).
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kā tavs kods izveido kļūdas skaidrojumu? Vai tas ir tavs secinājums vai šablons?
+3. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
+4. Kāpēc stop-vārdiem saglabāji noliegumus?
+5. Kāpēc Naive Bayes bija vājāks par loģistisko regresiju? Ko nozīmē „naivais” pieņēmums?
 
 ### Kristers Kalniņš
 
@@ -353,29 +485,29 @@ Jautājumi:
 4. Kāpēc šajā turnīrā 11 pret dūzi nav vienmēr jādubulto?
 5. Kam ir `play_gui.py`?
 
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
+3. Kāpēc Naive Bayes bija vājāks par loģistisko regresiju? Ko nozīmē „naivais” pieņēmums?
+4. Izvēlies vienu no 3 kļūdām un paskaidro, kāpēc modelis kļūdījās.
+5. Ko atgriež `predict_proba` un kā no tā iegūst pārliecību?
+
 ### Martins Vaivods
 
-**Labirints: 0,7**
-
-Atņemts:
-
-- L3 Soļi un laiks (−0,1): Salīdzina 4 ceļu soļus un sacensības laiku, bet laiks ir animācijas laiks (atkarīgs tikai no soļiem); algoritma laiks netiek mērīts.
-- L4 Pats atrod kartes (−0,1): Meklē tikai `maze_*.txt` savā mapē.
-- L5 Sava karte (−0,1): `maze_25x41.txt` ir kopīgās kartes kopija.
+**Labirints: 1,0**
 
 Jautājumi:
 
 1. Kā `find_paths` atrod otro, trešo un ceturto īsāko ceļu?
-2. Kāpēc `blocked_edges` ir `frozenset` pāri?
-3. Ko mēra sacensības laiks? Kā tu izmērītu algoritma darbības laiku?
-4. Kāpēc `find_path` izmanto `heappop`, nevis parastu rindu?
-5. Kā programma atrastu kursa biedru kartes apakšmapēs?
+2. Kāpēc kokveida kartē ir tikai viens ceļš, un kā `_is_tree_component` to pārbauda?
+3. Ko mēra algoritma laiks un ko animācijas laiks? Kāpēc tie atšķiras?
+4. Kā tu pārveidoji kopīgo karti, lai būtu 4 dažādi ceļi?
+5. Ko pārbauda tavi testi `test_maze.py`?
 
-**Tic-Tac-Toe: 0,9**
-
-Atņemts:
-
-- T4 Laiks (−0,1): Lielākais laiks 0,80 s (laika budžets kodā 0,80 s); kritērijs ir zem 0,5 s.
+**Tic-Tac-Toe: 1,0**
 
 Jautājumi:
 
@@ -394,6 +526,20 @@ Jautājumi:
 3. Kā strādā `_pair_action`?
 4. Ko dara globālais `_true_count_now`?
 5. Kā uzlabotu botu?
+
+**IMDB: 0,9**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): `--interactive` strādā, bet 3 kļūdām viens un tas pats šablona skaidrojums.
+
+Jautājumi:
+
+1. Paskaidro `experiments.py` ciklu: kā tiek veidoti un salīdzināti eksperimenti?
+2. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+3. Kāpēc trigrammas bija sliktākas par bigrammām?
+4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
+5. Kāpēc labākais modelis ir ar C=10, nevis C=1?
 
 ### Nikita Kotovs
 
@@ -432,6 +578,16 @@ Jautājumi:
 4. Kāpēc likme nekad nepārsniedz trešdaļu bankroll?
 5. Kāpēc tavs bots ir lēnākais? Kā to paātrināt?
 
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Ko dara noliegumu apstrāde `neg_` un kāpēc tā palīdzēja?
+2. Kāpēc NB-SVM varbūtības ir tik tuvu 0 un 1?
+3. Kāpēc `interactive.py` neielādē saglabātu modeli no pickle?
+4. Ko pārbauda `test_sentiment.py`?
+5. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
+
 ### Pauls Niklavs
 
 **Labirints: 0,7**
@@ -469,6 +625,21 @@ Jautājumi:
 3. Kāpēc likme ir ne vairāk par ceturtdaļu bankroll?
 4. Kā tu ņem vērā, ka dīleris nepārbauda blackjack?
 5. Kā tu pārbaudīji, ka bots ir izdevīgāks par pamatstratēģiju?
+
+**IMDB: 0,8**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): Interaktīvi strādā ar pārliecību, bet 3 kļūdas tikai izdrukātas, nav izskaidrotas.
+- I5 Palaižams, bez datiem, atskaite (−0,1): Palaižams (966 s, ļoti lēni), dati nav repozitorijā, bet README ir tikai palaišanas instrukcija: nav rezultātu un secinājumu.
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Kāpēc programma darbojas 16 minūtes? Kura daļa ir lēnākā?
+3. Kāpēc Naive Bayes bija vājāks par loģistisko regresiju? Ko nozīmē „naivais” pieņēmums?
+4. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
+5. Ko atgriež `predict_proba` un kā no tā iegūst pārliecību?
 
 ### Pēteris Puniņš
 
@@ -510,6 +681,20 @@ Jautājumi:
 3. Kā aprēķini priekšrocību `_edge` no kurpes sastāva?
 4. Kā izvēlējies parametrus `TARGET`, `BASE_BET`, `EDGE_GAIN`?
 5. Ko parādīja `table_sim.py` pret YOLO botu?
+
+**IMDB: 0,9**
+
+Atņemts:
+
+- I3 Interaktīvi, 3 kļūdas izskaidrotas (−0,1): `--interactive` strādā; `errors.txt` šablona skaidrojums, README viena kopīga rindkopa par visām trim (etiķešu kļūdas).
+
+Jautājumi:
+
+1. Paskaidro `experiments.py` ciklu: kā tiek veidoti un salīdzināti eksperimenti?
+2. Pārliecinātākās kļūdas ir ar uzslavām pilnas atsauksmes, kas datos atzīmētas kā negatīvas. Ko tas saka par datiem?
+3. Ko rāda garuma analīze?
+4. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+5. Kāpēc trigrammas bija sliktākas par bigrammām?
 
 ### Sabīne
 
@@ -586,6 +771,33 @@ Jautājumi:
 3. Kāpēc mērķis 1500 un bāzes likme 100? Kā to pārbaudīji?
 4. Ko nozīmē „+53 ± 13 žetoni”?
 5. Kāpēc 8+8 pret 10 nedala?
+
+**IMDB: 1,0**
+
+Jautājumi:
+
+1. Kā `TfidfVectorizer` pārvērš atsauksmi skaitļos? Kāpēc vektors ir „retināts”?
+2. Ko dara `sublinear_tf=True`?
+3. Kāpēc stop-vārdu izmešana rezultātu pasliktināja?
+4. Izvēlies vienu no 3 kļūdām un paskaidro, kāpēc modelis kļūdījās.
+5. Kāpēc C=30 bija labāks par C=1?
+
+### Žanete
+
+**Labirints: 0,8**
+
+Atņemts:
+
+- L4 Pats atrod kartes (−0,1): Meklē `.txt` tikai savā mapē (`maze/zanete_zunda/`), kursa biedru kartes neatrod.
+- L5 Sava karte (−0,1): `karte.txt` sākas ar tukšu rindu, tāpēc nav taisnstūris: pati programma to noraida („Kartei jābūt taisnstūrveida!”).
+
+Jautājumi:
+
+1. Kāpēc tava programma neatver tavu karti? Kā to labot?
+2. Kā mainīt programmu, lai tā atrastu kursa biedru kartes?
+3. Kāpēc BFS un DFS var būt dažāds soļu skaits?
+4. Kāpēc vienā funkcijā der gan BFS, gan DFS (`popleft` un `pop`)?
+5. Kā tiek atjaunots ceļš no `apmekleti` vārdnīcas?
 
 ### Kritēriji
 
